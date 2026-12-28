@@ -1031,6 +1031,14 @@
 
           <div class="settings-row">
             <div>
+              <p class="settings-row-title" data-i18n="set.push">Push notifications</p>
+              <p class="settings-row-hint" data-i18n="set.pushHint">Get task reminders even when the app is closed. Requires signing in to Cloud sync.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="pushBtn" data-i18n="btn.enablePush">Enable push</button>
+          </div>
+
+          <div class="settings-row">
+            <div>
               <p class="settings-row-title" data-i18n="set.resetData">Reset all data</p>
               <p class="settings-row-hint" data-i18n="set.resetDataHint">Erases everything stored on this device and starts fresh. This cannot be undone.</p>
             </div>
@@ -1195,6 +1203,12 @@
     'empty.challengesDoneT':'No challenges available','empty.challengesDoneD':'You have joined every challenge for now. Completed ones keep their +100 XP.',
     'empty.lbOffT':'Leaderboards are off','empty.lbOffD':'Turn them on in Settings to see how you rank, globally or by country.',
     'empty.noCountryT':'No country set','empty.noCountryD':'Pick your country in Settings to join the country leaderboard.',
+    'coach.dueToday':'today','coach.duePast':'already passed','coach.block45':'45-minute focus block','coach.block25':'25-minute focus block','coach.habitDone':'done today \u2713','coach.habitNot':'not checked in yet','coach.goalDone':' (complete \u2713)',
+    'coach.focusStart':'Start with "{t}" \u2014 it\'s due {d}. Give it a {m} and check it off for +10 XP.','coach.focusMore':' You have {n} more items waiting after that.','coach.habitsDue':'No tasks are due, but you still have habits to check in: {list}. Each check-in is +15 XP.','coach.noDue':'Nothing is due right now. A good next step: "{t}". Knock it out before something becomes urgent.','coach.plateClear':'Your plate is clear \u2014 well earned. Use the free space to set a new goal or join a challenge and keep the momentum.',
+    'coach.noHabits':'You haven\'t added any habits yet. Start with one small routine \u2014 even "read 10 pages" \u2014 and build from there.','coach.habitsHeader':'Here\'s where your habits stand:','coach.habitLine':'\u2022 {t} \u2014 {n}-day streak, {s}',
+    'coach.stuck1':'Feeling stuck is normal \u2014 shrink the step. ','coach.stuckTask':'Do just the first 5 minutes of "{t}". Starting is the hard part; momentum handles the rest.','coach.stuckNoTask':'There are no open tasks, so pick your smallest habit and check it in. A 2-minute win resets the day.','coach.stuckStreak':' You\'re on a {n}-day streak \u2014 don\'t break the chain.',
+    'coach.snapshot':'Snapshot: Level {a} with {b} XP \u00b7 {c}-day streak \u00b7 {d} tasks completed \u00b7 {e}/{f} habits done today \u00b7 {g} total focus minutes.','coach.noGoals':'No goals set yet. Add one and I\'ll help you track progress toward it \u2014 reaching 100% earns +50 XP.','coach.goalsHeader':'Your goals:','coach.goalLine':'\u2022 {t} \u2014 {p}%','coach.fallback':'I can help you plan your day, check on habits and streaks, review your goals, or give you a progress snapshot. Try asking "what should I focus on next?"',
+    'set.push':'Push notifications','set.pushHint':'Get task reminders even when the app is closed. Requires signing in to Cloud sync.','btn.enablePush':'Enable push','toast.pushOn':'Push notifications enabled','toast.pushSignin':'Sign in to Cloud sync first','toast.pushUnsupported':'Push is not supported in this browser','toast.pushBlocked':'Notifications are blocked \u2014 check browser settings','toast.pushFail':'Could not enable push',
     'toast.levelReached':'Level {n} reached — keep going','toast.challengeComplete':'Challenge complete: {t}','toast.taskAdded':'Task added','toast.taskAddedRem':'Task added with a reminder','toast.habitCreated':'Habit created — check in daily','toast.goalSet':'Goal set','toast.sessionLogged':'{n} min focus session logged','toast.entrySaved':'Entry saved','toast.taskDone':'Task done: {t} (+10 XP)','toast.taskReopened':'Task reopened: {t}','toast.taskDeleted':'Task deleted','toast.habitDeleted':'Habit deleted','toast.checkin':'Checked in: {t} — {n}','toast.goalDeleted':'Goal deleted','toast.goalReached':'Goal reached: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'Challenge joined: {t}','toast.challengeRemoved':'Challenge removed','toast.entryDeleted':'Entry deleted','toast.profileSaved':'Profile saved','toast.dataReset':'All data reset','toast.sampleLoaded':'Sample data loaded — explore freely','toast.sampleOnly':'Sample data only loads into an empty app','toast.notifEnabled':'Notifications enabled','toast.notifBlocked':'Notifications blocked — check browser settings','toast.reminder':'Reminder: {t}','toast.sessionComplete':'{n} min focus session complete','toast.lbOn':'Leaderboards enabled','toast.lbOff':'Leaderboards disabled','toast.cloudLoaded':'Cloud data loaded','toast.cloudNeedEmail':'Enter your email first','toast.cloudLinkSent':'Check your email for the login link','toast.cloudFail':'Sign-in failed'
   },
   bn: {
@@ -1243,6 +1257,12 @@
     'empty.challengesDoneT':'কোনো চ্যালেঞ্জ নেই','empty.challengesDoneD':'এই মুহূর্তে সব চ্যালেঞ্জ আপনি গ্রহণ করেছেন। সম্পন্নগুলোর +100 XP থাকবে।',
     'empty.lbOffT':'লিডারবোর্ড বন্ধ আছে','empty.lbOffD':'আপনার অবস্থান দেখতে সেটিংস থেকে চালু করুন — গ্লোবাল বা দেশভিত্তিক।',
     'empty.noCountryT':'দেশ নির্বাচিত নয়','empty.noCountryD':'দেশভিত্তিক লিডারবোর্ডে যোগ দিতে সেটিংসে দেশ বেছে নিন।',
+    'coach.dueToday':'আজ','coach.duePast':'সময় পেরিয়ে গেছে','coach.block45':'৪৫ মিনিটের ফোকাস ব্লক','coach.block25':'২৫ মিনিটের ফোকাস ব্লক','coach.habitDone':'আজ সম্পন্ন ✓','coach.habitNot':'আজ এখনো চেক-ইন হয়নি','coach.goalDone':' (সম্পূর্ণ ✓)',
+    'coach.focusStart':'"{t}" দিয়ে শুরু করুন — এর সময় {d}। একটি {m} দিন এবং টিক দিয়ে +10 XP নিন।','coach.focusMore':' এর পরে আরও {n}টি কাজ অপেক্ষমাণ আছে।','coach.habitsDue':'এখন কোনো কাজের সময় নেই, তবে এখনো হ্যাবিটে চেক-ইন করতে হবে: {list}। প্রতিটি চেক-ইনে +15 XP।','coach.noDue':'এখন কিছুই বাকি নেই। ভালো পরবর্তী ধাপ: "{t}"। জরুরি হয়ে যাওয়ার আগেই সেটা সেরে ফেলুন।','coach.plateClear':'আপনার তালিকা একদম ফাঁকা — দুর্দান্ত! এই সময়ে নতুন একটি লক্ষ্য ঠিক করুন বা চ্যালেঞ্জে যোগ দিন, ধারা ধরে রাখুন।',
+    'coach.noHabits':'এখনো কোনো হ্যাবিট যোগ করেননি। ছোট একটি অভ্যাস দিয়ে শুরু করুন — যেমন "১০ পাতা পড়া" — তারপর বাড়ান।','coach.habitsHeader':'আপনার হ্যাবিটগুলোর বর্তমান অবস্থা:','coach.habitLine':'• {t} — {n} দিনের ধারা, {s}',
+    'coach.stuck1':'আটকে যাওয়া স্বাভাবিক — ধাপটি ছোট করুন। ','coach.stuckTask':'"{t}"-এর প্রথম ৫ মিনিট শুধু করুন। শুরু করাটাই কঠিন; বাকিটা গতি নিজেই সামলে নেয়।','coach.stuckNoTask':'কোনো খোলা কাজ নেই, তাই সবচেয়ে ছোট হ্যাবিটটি বেছে নিয়ে চেক-ইন করুন। ২ মিনিটের একটি জয় দিনটা ঘুরিয়ে দেয়।','coach.stuckStreak':' আপনি {n} দিনের ধারায় আছেন — চেইনটা ভাঙবেন না।',
+    'coach.snapshot':'সারসংক্ষেপ: লেভেল {a}, {b} XP · {c} দিনের ধারা · {d}টি কাজ সম্পন্ন · আজ {e}/{f} হ্যাবিট · মোট {g} মিনিট ফোকাস।','coach.noGoals':'এখনো কোনো লক্ষ্য নেই। একটি যোগ করুন — 100% পৌঁছালে +50 XP পাবেন।','coach.goalsHeader':'আপনার লক্ষ্যগুলো:','coach.goalLine':'• {t} — {p}%','coach.fallback':'আমি দিনের পরিকল্পনা, হ্যাবিট ও ধারা দেখা, লক্ষ্য পর্যালোচনা বা অগ্রগতির সারসংক্ষেপে সাহায্য করতে পারি। জিজ্ঞাসা করুন "পরে কী নিয়ে কাজ করব?"',
+    'set.push':'পুশ নোটিফিকেশন','set.pushHint':'অ্যাপ বন্ধ থাকলেও কাজের রিমাইন্ডার পান। ক্লাউড সিঙ্কে সাইন ইন থাকতে হবে।','btn.enablePush':'পুশ চালু করুন','toast.pushOn':'পুশ নোটিফিকেশন চালু হয়েছে','toast.pushSignin':'আগে ক্লাউড সিঙ্কে সাইন ইন করুন','toast.pushUnsupported':'এই ব্রাউজারে পুশ সমর্থিত নয়','toast.pushBlocked':'নোটিফিকেশন বন্ধ আছে — ব্রাউজার সেটিংস দেখুন','toast.pushFail':'পুশ চালু করা যায়নি',
     'toast.levelReached':'লেভেল {n} পূর্ণ — চালিয়ে যান','toast.challengeComplete':'চ্যালেঞ্জ সম্পন্ন: {t}','toast.taskAdded':'কাজ যোগ হয়েছে','toast.taskAddedRem':'রিমাইন্ডারসহ কাজ যোগ হয়েছে','toast.habitCreated':'অভ্যাস তৈরি — প্রতিদিন চেক-ইন করুন','toast.goalSet':'লক্ষ্য নির্ধারিত','toast.sessionLogged':'{n} মিনিটের ফোকাস সেশন লগ হয়েছে','toast.entrySaved':'এন্ট্রি সংরক্ষিত','toast.taskDone':'কাজ শেষ: {t} (+10 XP)','toast.taskReopened':'কাজ আবার খোলা হয়েছে: {t}','toast.taskDeleted':'কাজ মুছে ফেলা হয়েছে','toast.habitDeleted':'অভ্যাস মুছে ফেলা হয়েছে','toast.checkin':'চেক-ইন: {t} — {n}','toast.goalDeleted':'লক্ষ্য মুছে ফেলা হয়েছে','toast.goalReached':'লক্ষ্য পূর্ণ: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'চ্যালেঞ্জে যোগ: {t}','toast.challengeRemoved':'চ্যালেঞ্জ সরানো হয়েছে','toast.entryDeleted':'এন্ট্রি মুছে ফেলা হয়েছে','toast.profileSaved':'প্রোফাইল সংরক্ষিত','toast.dataReset':'সব ডেটা রিসেট হয়েছে','toast.sampleLoaded':'নমুনা ডেটা লোড হয়েছে — ঘুরে দেখুন','toast.sampleOnly':'নমুনা ডেটা শুধু খালি অ্যাপে লোড হয়','toast.notifEnabled':'নোটিফিকেশন চালু হয়েছে','toast.notifBlocked':'নোটিফিকেশন বন্ধ — ব্রাউজার সেটিংস দেখুন','toast.reminder':'রিমাইন্ডার: {t}','toast.sessionComplete':'{n} মিনিটের ফোকাস সেশন সম্পন্ন','toast.lbOn':'লিডারবোর্ড চালু','toast.lbOff':'লিডারবোর্ড বন্ধ','toast.cloudLoaded':'ক্লাউড ডেটা লোড হয়েছে','toast.cloudNeedEmail':'প্রথমে ইমেইল লিখুন','toast.cloudLinkSent':'ইমেইলে লগইন লিংক দেখুন','toast.cloudFail':'লগইন ব্যর্থ'
   },
   hi: {
@@ -1291,6 +1311,12 @@
     'empty.challengesDoneT':'कोई चुनौती उपलब्ध नहीं','empty.challengesDoneD':'अभी आप सभी चुनौतियाँ चुन चुके हैं। पूर्ण वालों का +100 XP बना रहेगा।',
     'empty.lbOffT':'लीडरबोर्ड बंद हैं','empty.lbOffD':'अपनी रैंक देखने के लिए सेटिंग्स से चालू करें — ग्लोबल या देश।',
     'empty.noCountryT':'देश चयनित नहीं','empty.noCountryD':'देश लीडरबोर्ड में शामिल होने के लिए सेटिंग्स में देश चुनें।',
+    'coach.dueToday':'आज','coach.duePast':'समय निकल चुका है','coach.block45':'45-मिनट का फ़ोकस ब्लॉक','coach.block25':'25-मिनट का फ़ोकस ब्लॉक','coach.habitDone':'आज पूरा ✓','coach.habitNot':'आज अभी चेक-इन नहीं','coach.goalDone':' (पूर्ण ✓)',
+    'coach.focusStart':'"{t}" से शुरुआत करें — इसका समय {d}। एक {m} दें और टिक करके +10 XP लें।','coach.focusMore':' उसके बाद और {n} काम इंतज़ार कर रहे हैं।','coach.habitsDue':'अभी कोई काम देय नहीं है, पर आदतों में चेक-इन बाकी है: {list}। हर चेक-इन पर +15 XP।','coach.noDue':'अभी कुछ भी देय नहीं है। अच्छा अगला कदम: "{t}"। कुछ ज़रूरी होने से पहले इसे निपटा दें।','coach.plateClear':'आपकी सूची बिल्कुल खाली है — शाबाश! इस समय में नया लक्ष्य बनाएं या चुनौती से जुड़ें और रफ़्तार बनाए रखें।',
+    'coach.noHabits':'आपने अभी कोई आदत नहीं जोड़ी है। एक छोटी दिनचर्या से शुरू करें — जैसे "10 पेज पढ़ना" — और आगे बढ़ें।','coach.habitsHeader':'आपकी आदतों की मौजूदा स्थिति:','coach.habitLine':'• {t} — {n} दिन की लय, {s}',
+    'coach.stuck1':'अटक जाना सामान्य है — कदम छोटा करें। ','coach.stuckTask':'"{t}" के पहले 5 मिनट बस करें। शुरुआत करना ही मुश्किल है; बाकी रफ़्तार संभाल लेती है।','coach.stuckNoTask':'कोई खुला काम नहीं है, तो अपनी सबसे छोटी आदत चुनकर चेक-इन करें। 2 मिनट की जीत पूरा दिन बदल देती है।','coach.stuckStreak':' आप {n} दिन की लय पर हैं — शृंखला न टूटने दें।',
+    'coach.snapshot':'स्नैपशॉट: लेवल {a}, {b} XP · {c} दिन की लय · {d} काम पूरे · आज {e}/{f} आदतें · कुल {g} मिनट फ़ोकस।','coach.noGoals':'अभी कोई लक्ष्य नहीं है। एक जोड़ें — 100% तक पहुँचने पर +50 XP मिलते हैं।','coach.goalsHeader':'आपके लक्ष्य:','coach.goalLine':'• {t} — {p}%','coach.fallback':'मैं दिन की योजना, आदतों और लय की जाँच, लक्ष्यों की समीक्षा या प्रगति का स्नैपशॉट देने में मदद कर सकता हूँ। पूछें "आगे किस पर काम करूँ?"',
+    'set.push':'पुश नोटिफिकेशन','set.pushHint':'ऐप बंद होने पर भी काम के रिमाइंडर पाएं। क्लाउड सिंक में साइन इन ज़रूरी है।','btn.enablePush':'पुश चालू करें','toast.pushOn':'पुश नोटिफिकेशन चालू हो गए','toast.pushSignin':'पहले क्लाउड सिंक में साइन इन करें','toast.pushUnsupported':'इस ब्राउज़र में पुश समर्थित नहीं है','toast.pushBlocked':'नोटिफिकेशन ब्लॉक हैं — ब्राउज़र सेटिंग देखें','toast.pushFail':'पुश चालू नहीं हो सका',
     'toast.levelReached':'स्तर {n} पूरा — चलते रहें','toast.challengeComplete':'चुनौती पूरी: {t}','toast.taskAdded':'कार्य जोड़ा गया','toast.taskAddedRem':'रिमाइंडर सहित कार्य जोड़ा गया','toast.habitCreated':'आदत बनी — रोज़ चेक-इन करें','toast.goalSet':'लक्ष्य तय','toast.sessionLogged':'{n} मिनट का फोकस सेशन लॉग हुआ','toast.entrySaved':'एंट्री सहेजी गई','toast.taskDone':'कार्य पूरा: {t} (+10 XP)','toast.taskReopened':'कार्य फिर खुला: {t}','toast.taskDeleted':'कार्य हटाया गया','toast.habitDeleted':'आदत हटाई गई','toast.checkin':'चेक-इन: {t} — {n}','toast.goalDeleted':'लक्ष्य हटाया गया','toast.goalReached':'लक्ष्य पूरा: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'चुनौती जुड़ी: {t}','toast.challengeRemoved':'चुनौती हटाई गई','toast.entryDeleted':'एंट्री हटाई गई','toast.profileSaved':'प्रोफ़ाइल सहेजी गई','toast.dataReset':'सारा डेटा रीसेट','toast.sampleLoaded':'नमूना डेटा लोड — घूमकर देखें','toast.sampleOnly':'नमूना डेटा केवल खाली ऐप में लोड होता है','toast.notifEnabled':'सूचनाएँ चालू','toast.notifBlocked':'सूचनाएँ ब्लॉक — ब्राउज़र सेटिंग्स देखें','toast.reminder':'रिमाइंडर: {t}','toast.sessionComplete':'{n} मिनट का फोकस सेशन पूरा','toast.lbOn':'लीडरबोर्ड चालू','toast.lbOff':'लीडरबोर्ड बंद','toast.cloudLoaded':'क्लाउड डेटा लोड हुआ','toast.cloudNeedEmail':'पहले ईमेल लिखें','toast.cloudLinkSent':'ईमेल में लॉगिन लिंक देखें','toast.cloudFail':'लॉगिन विफल'
   },
   ur: {
@@ -1339,6 +1365,12 @@
     'empty.challengesDoneT':'کوئی چیلنج دستیاب نہیں','empty.challengesDoneD':'ابھی آپ تمام چیلنجز اپنا چکے ہیں۔ مکمل والوں کا +100 XP رہے گا۔',
     'empty.lbOffT':'لیڈر بورڈ بند ہیں','empty.lbOffD':'اپنا درجہ دیکھنے کے لیے ترتیبات سے آن کریں — عالمی یا ملکی۔',
     'empty.noCountryT':'ملک منتخب نہیں','empty.noCountryD':'ملکی لیڈر بورڈ میں شامل ہونے کے لیے ترتیبات میں ملک چنیں۔',
+    'coach.dueToday':'آج','coach.duePast':'وقت گزر چکا ہے','coach.block45':'45 منٹ کا فوکس بلاک','coach.block25':'25 منٹ کا فوکس بلاک','coach.habitDone':'آج مکمل ✓','coach.habitNot':'آج ابھی چیک اِن نہیں','coach.goalDone':' (مکمل ✓)',
+    'coach.focusStart':'"{t}" سے آغاز کریں — اس کا وقت {d} ہے۔ ایک {m} دیں اور ٹِک کر کے +10 XP حاصل کریں۔','coach.focusMore':' اس کے بعد مزید {n} کام انتظار میں ہیں۔','coach.habitsDue':'ابھی کوئی کام due نہیں، لیکن عادات میں چیک اِن باقی ہے: {list}۔ ہر چیک اِن پر +15 XP۔','coach.noDue':'ابھی کچھ بھی due نہیں۔ اچھا اگلا قدم: "{t}"۔ کچھ اہم ہونے سے پہلے اسے مکمل کر لیں۔','coach.plateClear':'آپ کی فہرست بالکل خالی ہے — شاباش! اس وقت میں نیا ہدف بنائیں یا چیلنج میں شامل ہوں اور رفتار برقرار رکھیں۔',
+    'coach.noHabits':'آپ نے ابھی کوئی عادت شامل نہیں کی۔ ایک چھوٹی روٹین سے شروع کریں — جیسے "10 صفحے پڑھنا" — اور آگے بڑھیں۔','coach.habitsHeader':'آپ کی عادات کی موجودہ صورت:','coach.habitLine':'• {t} — {n} دن کا سلسلہ، {s}',
+    'coach.stuck1':'اٹک جانا عام ہے — قدم چھوٹا کریں۔ ','coach.stuckTask':'"{t}" کے پہلے 5 منٹ بس کریں۔ شروع کرنا ہی مشکل ہے؛ باقی رفتار خود سنبھال لے گی۔','coach.stuckNoTask':'کوئی کھلا کام نہیں، تو اپنی سب سے چھوٹی عادت چنیں اور چیک اِن کریں۔ 2 منٹ کی جیت پورا دن بدل دیتی ہے۔','coach.stuckStreak':' آپ {n} دن کے سلسلے پر ہیں — زنجیر نہ ٹوٹنے دیں۔',
+    'coach.snapshot':'خلاصہ: لیول {a}، {b} XP · {c} دن کا سلسلہ · {d} کام مکمل · آج {e}/{f} عادات · کل {g} منٹ فوکس۔','coach.noGoals':'ابھی کوئی ہدف نہیں۔ ایک شامل کریں — 100% تک پہنچنے پر +50 XP ملتے ہیں۔','coach.goalsHeader':'آپ کے اہداف:','coach.goalLine':'• {t} — {p}%','coach.fallback':'میں دن کی منصوبہ بندی، عادات اور سلسلوں کی جانچ، اہداف کا جائزہ یا پیش رفت کا خلاصہ دینے میں مدد کر سکتا ہوں۔ پوچھیں "اگلے کس کام سے شروع کروں؟"',
+    'set.push':'پش نوٹیفیکیشنز','set.pushHint':'ایپ بند ہونے پر بھی کام کی یاد دہانیاں پائیں۔ کلاؤڈ سنک میں سائن اِن ضروری ہے۔','btn.enablePush':'پش چالو کریں','toast.pushOn':'پش نوٹیفیکیشنز چالو ہو گئے','toast.pushSignin':'پہلے کلاؤڈ سنک میں سائن اِن کریں','toast.pushUnsupported':'اس براؤزر میں پش معاون نہیں','toast.pushBlocked':'نوٹیفیکیشنز بلاک ہیں — براؤزر سیٹنگز دیکھیں','toast.pushFail':'پش چالو نہیں ہو سکا',
     'toast.levelReached':'سطح {n} مکمل — جاری رکھیں','toast.challengeComplete':'چیلنج مکمل: {t}','toast.taskAdded':'کام شامل ہوا','toast.taskAddedRem':'یاد دہانی کے ساتھ کام شامل ہوا','toast.habitCreated':'عادت بنی — روز چیک اِن کریں','toast.goalSet':'ہدف طے ہوا','toast.sessionLogged':'{n} منٹ کا توجہ سیشن درج ہوا','toast.entrySaved':'اندراج محفوظ ہوا','toast.taskDone':'کام مکمل: {t} (+10 XP)','toast.taskReopened':'کام دوبارہ کھلا: {t}','toast.taskDeleted':'کام حذف ہوا','toast.habitDeleted':'عادت حذف ہوئی','toast.checkin':'چیک اِن: {t} — {n}','toast.goalDeleted':'ہدف حذف ہوا','toast.goalReached':'ہدف پورا: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'چیلنج شامل: {t}','toast.challengeRemoved':'چیلنج ہٹایا گیا','toast.entryDeleted':'اندراج حذف ہوا','toast.profileSaved':'پروفائل محفوظ ہوئی','toast.dataReset':'تمام ڈیٹا ری سیٹ','toast.sampleLoaded':'نمونہ ڈیٹا لوڈ — دیکھیں','toast.sampleOnly':'نمونہ ڈیٹا صرف خالی ایپ میں لوڈ ہوتا ہے','toast.notifEnabled':'اطلاعات آن','toast.notifBlocked':'اطلاعات بلاک — براؤزر ترتیبات دیکھیں','toast.reminder':'یاد دہانی: {t}','toast.sessionComplete':'{n} منٹ کا توجہ سیشن مکمل','toast.lbOn':'لیڈر بورڈ آن','toast.lbOff':'لیڈر بورڈ آف','toast.cloudLoaded':'کلاؤڈ ڈیٹا لوڈ','toast.cloudNeedEmail':'پہلے ای میل لکھیں','toast.cloudLinkSent':'ای میل میں لاگ اِن لنک دیکھیں','toast.cloudFail':'لاگ اِن ناکام'
   },
   ar: {
@@ -1387,7 +1419,175 @@
     'empty.challengesDoneT':'لا تحديات متاحة','empty.challengesDoneD':'لقد انضممت لكل التحديات حالياً. المكتملة تحتفظ بـ +100 XP.',
     'empty.lbOffT':'لوحة الصدارة معطلة','empty.lbOffD':'فعّلها من الإعدادات لترى ترتيبك عالمياً أو بحسب الدولة.',
     'empty.noCountryT':'لم تُحدد الدولة','empty.noCountryD':'اختر دولتك من الإعدادات للانضمام للوحة صدارة الدول.',
+    'coach.dueToday':'اليوم','coach.duePast':'انتهى موعده','coach.block45':'جلسة تركيز 45 دقيقة','coach.block25':'جلسة تركيز 25 دقيقة','coach.habitDone':'منجز اليوم ✓','coach.habitNot':'لم يُسجَّل اليوم','coach.goalDone':' (مكتمل ✓)',
+    'coach.focusStart':'ابدأ بـ"{t}" — موعده {d}. اختر له {m} وأكمله لتكسب +10 XP.','coach.focusMore':' لديك {n} مهام أخرى تنتظرك بعده.','coach.habitsDue':'لا مهام مستحقة الآن، لكن لا يزال عليك تسجيل عاداتك: {list}. كل تسجيل يمنحك +15 XP.','coach.noDue':'لا شيء مستحق الآن. خطوة تالية جيدة: "{t}". أنجزها قبل أن تصبح عاجلة.','coach.plateClear':'قائمتك فارغة تمامًا — أُحييك! استخدم الوقت المتاح لوضع هدف جديد أو الانضمام لتحدٍّ وواصل الزخم.',
+    'coach.noHabits':'لم تُضِف أي عادات بعد. ابدأ بروتين صغير — مثل "قراءة 10 صفحات" — ثم توسّع.','coach.habitsHeader':'إليك حالة عاداتك:','coach.habitLine':'• {t} — سلسلة {n} يوم، {s}',
+    'coach.stuck1':'الشعور بالجمود طبيعي — صغّر الخطوة. ','coach.stuckTask':'اعمل فقط أول 5 دقائق من "{t}". البداية هي الأصعب؛ والزخم يتكفل بالباقي.','coach.stuckNoTask':'لا مهام مفتوحة، فاختر أصغر عادة لديك وسجّلها. إنجاز دقيقتين يعيد يومك لمساره.','coach.stuckStreak':' أنت على سلسلة {n} يوم — لا تكسرها.',
+    'coach.snapshot':'لمحة: المستوى {a} بـ{b} XP · سلسلة {c} يوم · {d} مهمة مكتملة · {e}/{f} عادات اليوم · {g} دقيقة تركيز إجمالًا.','coach.noGoals':'لا أهداف بعد. أضف واحدًا وسأساعدك على متابعة تقدمك — بلوغ 100% يمنحك +50 XP.','coach.goalsHeader':'أهدافك:','coach.goalLine':'• {t} — {p}%','coach.fallback':'أستطيع مساعدتك في تخطيط يومك، ومتابعة عاداتك وسلاسلك، ومراجعة أهدافك، أو إعطائك لمحة عن تقدمك. جرّب أن تسأل: "على أي شيء أركز بعد ذلك؟"',
+    'set.push':'الإشعارات الفورية','set.pushHint':'تلقَّ تذكيرات المهام حتى عند إغلاق التطبيق. يتطلب تسجيل الدخول للمزامنة.','btn.enablePush':'تشغيل الإشعارات','toast.pushOn':'تم تشغيل الإشعارات الفورية','toast.pushSignin':'سجّل الدخول للمزامنة أولًا','toast.pushUnsupported':'الإشعارات الفورية غير مدعومة في هذا المتصفح','toast.pushBlocked':'الإشعارات محظورة — تحقق من إعدادات المتصفح','toast.pushFail':'تعذّر تشغيل الإشعارات',
     'toast.levelReached':'وصلت للمستوى {n} — واصل','toast.challengeComplete':'اكتمل التحدي: {t}','toast.taskAdded':'أُضيفت المهمة','toast.taskAddedRem':'أُضيفت المهمة مع تذكير','toast.habitCreated':'أُنشئت العادة — سجّل يومياً','toast.goalSet':'حُدد الهدف','toast.sessionLogged':'سُجلت جلسة تركيز {n} دقيقة','toast.entrySaved':'حُفظ القيد','toast.taskDone':'اكتملت المهمة: {t} (+10 XP)','toast.taskReopened':'أُعيد فتح المهمة: {t}','toast.taskDeleted':'حُذفت المهمة','toast.habitDeleted':'حُذفت العادة','toast.checkin':'تسجيل: {t} — {n}','toast.goalDeleted':'حُذف الهدف','toast.goalReached':'تحقق الهدف: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'انضممت للتحدي: {t}','toast.challengeRemoved':'أُزيل التحدي','toast.entryDeleted':'حُذف القيد','toast.profileSaved':'حُفظ الملف الشخصي','toast.dataReset':'أُعيد تعيين كل البيانات','toast.sampleLoaded':'حُملت البيانات النموذجية — استكشف','toast.sampleOnly':'البيانات النموذجية تُحمل في تطبيق فارغ فقط','toast.notifEnabled':'فُعّلت الإشعارات','toast.notifBlocked':'الإشعارات محظورة — راجع إعدادات المتصفح','toast.reminder':'تذكير: {t}','toast.sessionComplete':'اكتملت جلسة تركيز {n} دقيقة','toast.lbOn':'فُعّلت لوحة الصدارة','toast.lbOff':'عُطّلت لوحة الصدارة','toast.cloudLoaded':'حُمّلت بيانات السحابة','toast.cloudNeedEmail':'أدخل بريدك أولاً','toast.cloudLinkSent':'تحقق من بريدك لرابط الدخول','toast.cloudFail':'فشل تسجيل الدخول'
+  },
+  es: {
+    'nav.home':'Inicio','nav.today':'Hoy','nav.tasks':'Tareas','nav.goals':'Metas','nav.habits':'Hábitos','nav.planner':'Planificador','nav.focus':'Enfoque','nav.progress':'Progreso','nav.lb':'Clasificación','nav.challenges':'Desafíos','nav.journal':'Diario','nav.coach':'Entrenador IA','nav.profile':'Perfil','nav.settings':'Ajustes',
+    'sub.today':'Tu plan del día: tareas, registros de hábitos y impulso.',
+    'sub.tasks':'Todas las tareas que estás siguiendo, reunidas en una sola lista.',
+    'sub.goals':'Los resultados hacia los que trabajas. Avanza la barra de progreso a tu ritmo.',
+    'sub.habits':'Las rutinas que estás construyendo, día a día. Registra una vez al día.',
+    'sub.planner':'Tus próximos siete días, organizados a partir de tus tareas programadas.',
+    'sub.focus':'Sesiones de trabajo profundo. Cada sesión terminada da XP y alimenta tu progreso.',
+    'sub.progress':'Un registro de lo lejos que has llegado. Todo se actualiza cuando actúas.',
+    'sub.lb':'Compara tu avance, si así lo decides. Por ahora son rangos de ejemplo; los reales llegarán con las cuentas.',
+    'sub.challenges':'Pequeños empujones para crear impulso. El progreso se sigue automáticamente con tu actividad.',
+    'sub.journal':'Un espacio para reflexionar, con tus propias palabras.',
+    'sub.coach':'Pregunta sobre tu día, tus metas o en qué concentrarte. Funciona en este dispositivo, sin internet.',
+    'sub.profile':'Opcional: añade todo lo que quieras. Se guarda en este dispositivo.',
+    'sub.settings':'Controla cómo se ve, funciona y comparte tu progreso ASCEND.',
+    'greet.morning':'Buenos días','greet.afternoon':'Buenas tardes','greet.evening':'Buenas noches',
+    'hero.sub':'Construyamos el día, un paso deliberado a la vez.',
+    'hero.waiting':'Hoy tienes {a} y {b} esperándote. Pasos pequeños, cada día.',
+    'hero.clear':'Hoy está despejado. Buen momento para planificar mañana o registrar una sesión de enfoque.',
+    'word.task':'tarea','word.tasks':'tareas','word.habit':'hábito','word.habits':'hábitos',
+    'stat.level':'Nivel','stat.totalXp':'XP total','stat.dayStreak':'Días seguidos','stat.openTasks':'Tareas abiertas','stat.tasksDone':'Tareas completadas','stat.focusTime':'Tiempo de enfoque','stat.checkins':'Registros de hábitos',
+    'btn.new':'Nuevo','btn.quickAdd':'Añadido rápido','btn.viewToday':'Ver hoy','btn.trySample':'Probar datos de ejemplo','btn.addSomething':'Añadir algo','btn.addFirstTask':'Añade tu primera tarea','btn.planToday':'Planificar hoy','btn.addTask':'Añadir una tarea','btn.addGoal':'Añadir una meta','btn.addHabit':'Añadir un hábito','btn.logSession':'Registrar una sesión','btn.writeEntry':'Escribir una entrada','btn.join':'Unirse','btn.saveProfile':'Guardar perfil','btn.clear':'Limpiar','btn.save':'Guardar','btn.cancel':'Cancelar','btn.enableNotifs':'Activar notificaciones','btn.notifsOn':'Notificaciones activadas','btn.notifsBlocked':'Bloqueadas en el navegador','btn.goToSettings':'Ir a ajustes','btn.eraseData':'Borrar datos','btn.start':'Iniciar','btn.pause':'Pausar','btn.reset':'Reiniciar','btn.search':'Buscar','btn.askCoach':'Pregunta a tu entrenador…',
+    'head.todaysFocus':'Enfoque de hoy','head.recentSessions':'Sesiones recientes','head.last7':'Últimos 7 días: XP ganado','head.levelProgress':'Progreso de nivel','head.yourChallenges':'Tus desafíos','head.takeChallenge':'Acepta un desafío','head.tasksToday':'Tareas para hoy','head.habitCheckins':'Registros de hábitos','head.completedToday':'Completado hoy',
+    'modal.new':'Nuevo: {type}','modal.title':'Título','modal.type':'Tipo','modal.notes':'Notas','modal.schedule':'Programación','modal.remindMe':'Recordarme (opcional)','modal.length':'Duración','modal.mood':'Ánimo','modal.minutesOpt':'{n} minutos',
+    'type.task':'Tarea','type.habit':'Hábito','type.goal':'Meta','type.session':'Sesión de enfoque','type.entry':'Entrada de diario',
+    'style.deep':'Bloques de enfoque profundo','style.small':'Pasos pequeños y constantes','style.deadline':'Guía por fechas límite','style.flexible':'Flexible e intuitivo',
+    'sched.today':'Hoy','sched.tomorrow':'Mañana','sched.laterWeek':'Más adelante esta semana','sched.someday':'Algún día',
+    'mood.great':'Genial','mood.good':'Bien','mood.okay':'Normal','mood.rough':'Difícil',
+    'tag.today':'Hoy','tag.tomorrow':'Mañana','tag.someday':'Algún día','tag.daily':'Diario','tag.active':'Activo','tag.done':'Hecho · +100 XP','tag.reminder':'Recordatorio','tag.you':'tú','tag.plusXp':'+{n} XP',
+    'label.dayStreak':'racha de {n} días','label.checkinsTotal':'{n} registros en total','label.minDeep':'{n} min de trabajo profundo','label.ofTotal':'{a} de {b}','label.lvXp':'{a} XP · Nv {b}',
+    'chrome.levelN':'Nivel {n}','chrome.levelXp':'Nivel {a} · {b} XP','progress.toNext':'{a} / {b} XP para el nivel {c}',
+    'lb.global':'Global','lb.country':'País',
+    'profile.addName':'Añade tu nombre en Perfil','profile.avatarHint':'Aparece junto a tu nombre en toda la app.','profile.displayName':'Nombre visible','profile.country':'País','profile.bio':'Biografía corta','profile.goals':'Metas principales','profile.styleLabel':'Estilo de productividad preferido',
+        'set.appearance':'Apariencia','set.appearanceHint':'Doce temas — seis oscuros, seis claros. Se aplica al instante y se guarda en este dispositivo.','set.language':'Idioma','set.languageHint':'Define el idioma y la dirección de la interfaz. Los idiomas de derecha a izquierda, como el árabe y el urdu, invierten el diseño.','set.leaderboards':'Aparecer en clasificaciones','set.leaderboardsHint':'Comparte tu nivel y XP en las clasificaciones global y por país.','set.reminders':'Recordatorios','set.country':'País','set.countryHint':'Solo para la clasificación por países. Nunca se detecta automáticamente.','set.aiProvider':'Proveedor de IA','set.aiProviderHint':'ASCEND Local AI funciona en este dispositivo. Una conexión a un backend llegará más adelante.','set.resetData':'Restablecer todos los datos','set.resetDataHint':'Borra todo lo guardado en este dispositivo y empieza de cero. No se puede deshacer.','set.notifHintDefault':'Permite las notificaciones para que los recordatorios de tareas te lleguen. Se te preguntará una vez.','set.notifHintGranted':'Los recordatorios aparecerán como notificaciones del sistema, incluso con esta pestaña en segundo plano.','set.notifHintDenied':'Las notificaciones están bloqueadas para este sitio. Vuelve a activarlas en los ajustes del navegador.',
+    'coach.intro':'Soy tu entrenador local. Veo tus tareas, hábitos, rachas y progreso: pregúntame lo que quieras sobre ellos o toca una sugerencia.','coach.s1':'¿En qué debería concentrarme hoy?','coach.s2':'¿Cómo van mis hábitos?','coach.s3':'Me siento atascado','coach.s4':'Muéstrame mi progreso',
+    'empty.noTasksT':'No hay tareas aquí','empty.noTasksDone':'Las tareas completadas se acumularán aquí.','empty.noTasksOpen':'Añade tu primera tarea para empezar a organizar tu trabajo.',
+    'empty.noGoalsT':'Sin metas fijadas','empty.noGoalsD':'Fija una meta y avánzala en pasos del 10%.',
+    'empty.noHabitsT':'Sin hábitos registrados','empty.noHabitsD':'Empieza un hábito que quieras hacer constante. Regístralo a diario para crear una racha.',
+    'empty.noFocusT':'Aún no hay sesiones de enfoque','empty.noFocusD':'Pulsa iniciar arriba o registra una sesión pasada con el botón Nuevo.',
+    'empty.noJournalT':'Aún no hay entradas','empty.noJournalD':'Escribe tu primera entrada cuando quieras reflexionar. Cada entrada da 10 XP.',
+    'empty.todayClearT':'Hoy está despejado','empty.todayClearD':'Todo lo planeado para hoy está hecho. Disfrútalo… o añade algo nuevo.',
+    'empty.todayNothingT':'Nada planificado aún','empty.todayNothingD':'Añade una tarea, un hábito o una sesión de enfoque para verlo aquí.',
+    'empty.todayEmptyT':'Nada programado para hoy','empty.todayEmptyD':'Trae una tarea o un hábito al plan de hoy para empezar.',
+    'empty.challengesDoneT':'No hay desafíos disponibles','empty.challengesDoneD':'Ya te has unido a todos los desafíos por ahora. Los completados conservan sus +100 XP.',
+    'empty.lbOffT':'Las clasificaciones están desactivadas','empty.lbOffD':'Actívalas en Ajustes para ver tu puesto, global o por país.',
+    'empty.noCountryT':'Sin país','empty.noCountryD':'Elige tu país en Ajustes para unirte a la clasificación por países.',
+        'toast.levelReached':'Nivel {n} alcanzado — sigue así','toast.challengeComplete':'Desafío completado: {t}','toast.taskAdded':'Tarea añadida','toast.taskAddedRem':'Tarea añadida con recordatorio','toast.habitCreated':'Hábito creado — regístralo a diario','toast.goalSet':'Meta fijada','toast.sessionLogged':'Sesión de {n} min registrada','toast.entrySaved':'Entrada guardada','toast.taskDone':'Tarea hecha: {t} (+10 XP)','toast.taskReopened':'Tarea reabierta: {t}','toast.taskDeleted':'Tarea eliminada','toast.habitDeleted':'Hábito eliminado','toast.checkin':'Registrado: {t} — {n}','toast.goalDeleted':'Meta eliminada','toast.goalReached':'Meta alcanzada: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'Te uniste al desafío: {t}','toast.challengeRemoved':'Desafío eliminado','toast.entryDeleted':'Entrada eliminada','toast.profileSaved':'Perfil guardado','toast.dataReset':'Todos los datos restablecidos','toast.sampleLoaded':'Datos de ejemplo cargados — explóralos con libertad','toast.sampleOnly':'Los datos de ejemplo solo se cargan en una app vacía','toast.notifEnabled':'Notificaciones activadas','toast.notifBlocked':'Notificaciones bloqueadas — revisa los ajustes del navegador','toast.reminder':'Recordatorio: {t}','toast.sessionComplete':'Sesión de {n} min completada','toast.lbOn':'Clasificaciones activadas','toast.lbOff':'Clasificaciones desactivadas','toast.cloudLoaded':'Datos de la nube cargados','toast.cloudNeedEmail':'Escribe primero tu correo','toast.cloudLinkSent':'Revisa tu correo para el enlace de acceso','toast.cloudFail':'Error de inicio de sesión',
+    'coach.dueToday':'hoy','coach.duePast':'ya pasó','coach.block45':'bloque de enfoque de 45 minutos','coach.block25':'bloque de enfoque de 25 minutos','coach.habitDone':'hecho hoy ✓','coach.habitNot':'aún sin registrar hoy','coach.goalDone':' (completa ✓)',
+    'coach.focusStart':'Empieza con "{t}" — vence {d}. Dale un {m} y márcalo para ganar +10 XP.','coach.focusMore':' Te quedan {n} elementos más en espera.','coach.habitsDue':'No hay tareas vencidas, pero aún tienes hábitos por registrar: {list}. Cada registro da +15 XP.','coach.noDue':'Nada vence ahora mismo. Un buen siguiente paso: "{t}". Acábalo antes de que se vuelva urgente.','coach.plateClear':'Tu lista está despejada — bien merecida. Aprovecha el espacio para fijar una meta nueva o unirte a un desafío y mantener el impulso.',
+    'coach.noHabits':'Aún no has añadido hábitos. Empieza con una rutina pequeña — incluso "leer 10 páginas" — y crece desde ahí.','coach.habitsHeader':'Así están tus hábitos:','coach.habitLine':'• {t} — racha de {n} días, {s}',
+    'coach.stuck1':'Sentirse atascado es normal — reduce el paso. ','coach.stuckTask':'Haz solo los primeros 5 minutos de "{t}". Empezar es lo difícil; el impulso hace el resto.','coach.stuckNoTask':'No hay tareas abiertas, así que elige tu hábito más pequeño y regístralo. Una victoria de 2 minutos reinicia el día.','coach.stuckStreak':' Llevas una racha de {n} días — no rompas la cadena.',
+    'coach.snapshot':'Resumen: Nivel {a} con {b} XP · racha de {c} días · {d} tareas completadas · {e}/{f} hábitos hoy · {g} minutos de enfoque en total.','coach.noGoals':'Aún no hay metas. Añade una y te ayudaré a seguir tu progreso — llegar al 100% da +50 XP.','coach.goalsHeader':'Tus metas:','coach.goalLine':'• {t} — {p}%','coach.fallback':'Puedo ayudarte a planificar tu día, revisar hábitos y rachas, repasar tus metas o darte un resumen de tu progreso. Prueba a preguntar "¿en qué debería concentrarme?"',
+    'set.push':'Notificaciones push','set.pushHint':'Recibe recordatorios de tareas incluso con la app cerrada. Requiere iniciar sesión en la sincronización.','btn.enablePush':'Activar push','toast.pushOn':'Notificaciones push activadas','toast.pushSignin':'Primero inicia sesión en la sincronización','toast.pushUnsupported':'Este navegador no admite push','toast.pushBlocked':'Notificaciones bloqueadas — revisa los ajustes del navegador','toast.pushFail':'No se pudo activar push'
+  },
+  fr: {
+    'nav.home':'Accueil','nav.today':'Aujourd’hui','nav.tasks':'Tâches','nav.goals':'Objectifs','nav.habits':'Habitudes','nav.planner':'Planificateur','nav.focus':'Concentration','nav.progress':'Progrès','nav.lb':'Classement','nav.challenges':'Défis','nav.journal':'Journal','nav.coach':'Coach IA','nav.profile':'Profil','nav.settings':'Réglages',
+    'sub.today':'Votre plan du jour : tâches, pointages d’habitudes et élan.',
+    'sub.tasks':'Toutes les tâches que vous suivez, réunies en une seule liste.',
+    'sub.goals':'Les résultats vers lesquels vous travaillez. Faites avancer la barre de progression à votre rythme.',
+    'sub.habits':'Les routines que vous construisez, jour après jour. Un pointage par jour.',
+    'sub.planner':'Vos sept prochains jours, organisés à partir de vos tâches planifiées.',
+    'sub.focus':'Des séances de travail en profondeur. Chaque séance terminée rapporte des XP et nourrit votre progression.',
+    'sub.progress':'Un historique du chemin parcouru. Tout se met à jour dès que vous agissez.',
+    'sub.lb':'Comparez-vous, si vous le souhaitez. Des rangs d’exemple pour l’instant — les vrais arriveront avec les comptes.',
+    'sub.challenges':'De petits coups de pouce pour prendre de l’élan. La progression est suivie automatiquement selon votre activité.',
+    'sub.journal':'Un endroit pour réfléchir, avec vos propres mots.',
+    'sub.coach':'Posez des questions sur votre journée, vos objectifs ou la suite. Fonctionne sur cet appareil, sans internet.',
+    'sub.profile':'Facultatif — ajoutez-en autant que vous voulez. Enregistré sur cet appareil.',
+    'sub.settings':'Contrôlez l’apparence, le fonctionnement et le partage de votre progression dans ASCEND.',
+    'greet.morning':'Bonjour','greet.afternoon':'Bon après-midi','greet.evening':'Bonsoir',
+    'hero.sub':'Bâtissons la journée, un pas délibéré à la fois.',
+    'hero.waiting':'Vous avez {a} et {b} en attente aujourd’hui. De petits pas, chaque jour.',
+    'hero.clear':'La journée est libre. Le bon moment pour planifier demain ou consigner une séance de concentration.',
+    'word.task':'tâche','word.tasks':'tâches','word.habit':'habitude','word.habits':'habitudes',
+    'stat.level':'Niveau','stat.totalXp':'XP total','stat.dayStreak':'Jours d’affilée','stat.openTasks':'Tâches ouvertes','stat.tasksDone':'Tâches terminées','stat.focusTime':'Temps de concentration','stat.checkins':'Pointages d’habitudes',
+    'btn.new':'Nouveau','btn.quickAdd':'Ajout rapide','btn.viewToday':'Voir aujourd’hui','btn.trySample':'Essayer les données d’exemple','btn.addSomething':'Ajouter quelque chose','btn.addFirstTask':'Ajoutez votre première tâche','btn.planToday':'Planifier aujourd’hui','btn.addTask':'Ajouter une tâche','btn.addGoal':'Ajouter un objectif','btn.addHabit':'Ajouter une habitude','btn.logSession':'Consigner une séance','btn.writeEntry':'Écrire une entrée','btn.join':'Rejoindre','btn.saveProfile':'Enregistrer le profil','btn.clear':'Effacer','btn.save':'Enregistrer','btn.cancel':'Annuler','btn.enableNotifs':'Activer les notifications','btn.notifsOn':'Notifications activées','btn.notifsBlocked':'Bloquées dans le navigateur','btn.goToSettings':'Aller aux réglages','btn.eraseData':'Effacer les données','btn.start':'Démarrer','btn.pause':'Pause','btn.reset':'Réinitialiser','btn.search':'Rechercher','btn.askCoach':'Demandez à votre coach…',
+    'head.todaysFocus':'Priorité du jour','head.recentSessions':'Séances récentes','head.last7':'7 derniers jours — XP gagnés','head.levelProgress':'Progression du niveau','head.yourChallenges':'Vos défis','head.takeChallenge':'Relevez un défi','head.tasksToday':'Tâches pour aujourd’hui','head.habitCheckins':'Pointages d’habitudes','head.completedToday':'Terminé aujourd’hui',
+    'modal.new':'Nouveau : {type}','modal.title':'Titre','modal.type':'Type','modal.notes':'Notes','modal.schedule':'Planification','modal.remindMe':'Me rappeler (facultatif)','modal.length':'Durée','modal.mood':'Humeur','modal.minutesOpt':'{n} minutes',
+    'type.task':'Tâche','type.habit':'Habitude','type.goal':'Objectif','type.session':'Séance de concentration','type.entry':'Entrée de journal',
+    'style.deep':'Longs blocs de concentration','style.small':'Petits pas réguliers','style.deadline':'Guidé par les échéances','style.flexible':'Flexible et intuitif',
+    'sched.today':'Aujourd’hui','sched.tomorrow':'Demain','sched.laterWeek':'Plus tard cette semaine','sched.someday':'Un jour',
+    'mood.great':'Super','mood.good':'Bien','mood.okay':'Correct','mood.rough':'Difficile',
+    'tag.today':'Aujourd’hui','tag.tomorrow':'Demain','tag.someday':'Un jour','tag.daily':'Quotidien','tag.active':'Actif','tag.done':'Terminé · +100 XP','tag.reminder':'Rappel','tag.you':'vous','tag.plusXp':'+{n} XP',
+    'label.dayStreak':'série de {n} jours','label.checkinsTotal':'{n} pointages au total','label.minDeep':'{n} min de travail en profondeur','label.ofTotal':'{a} sur {b}','label.lvXp':'{a} XP · Nv {b}',
+    'chrome.levelN':'Niveau {n}','chrome.levelXp':'Niveau {a} · {b} XP','progress.toNext':'{a} / {b} XP jusqu’au niveau {c}',
+    'lb.global':'Mondial','lb.country':'Pays',
+    'profile.addName':'Ajoutez votre nom dans Profil','profile.avatarHint':'Affiché à côté de votre nom dans toute l’app.','profile.displayName':'Nom affiché','profile.country':'Pays','profile.bio':'Courte bio','profile.goals':'Objectifs principaux','profile.styleLabel':'Style de productivité préféré',
+        'set.appearance':'Apparence','set.appearanceHint':'Douze thèmes — six sombres, six clairs. Appliqué instantanément et enregistré sur cet appareil.','set.language':'Langue','set.languageHint':'Définit la langue et le sens de l’interface. Les langues de droite à gauche, comme l’arabe et l’ourdou, inversent la mise en page.','set.leaderboards':'Apparaître dans les classements','set.leaderboardsHint':'Partagez votre niveau et vos XP dans les classements mondial et par pays.','set.reminders':'Rappels','set.country':'Pays','set.countryHint':'Uniquement pour le classement par pays. Jamais détecté automatiquement.','set.aiProvider':'Fournisseur d’IA','set.aiProviderHint':'ASCEND Local AI fonctionne sur cet appareil. Un backend connecté arrivera plus tard.','set.resetData':'Réinitialiser toutes les données','set.resetDataHint':'Efface tout ce qui est enregistré sur cet appareil et repart de zéro. C’est irréversible.','set.notifHintDefault':'Autorisez les notifications pour recevoir les rappels de tâches. On vous le demandera une fois.','set.notifHintGranted':'Les rappels arriveront comme notifications système, même quand cet onglet est en arrière-plan.','set.notifHintDenied':'Les notifications sont bloquées pour ce site. Réactivez-les dans les réglages du navigateur.',
+    'coach.intro':'Je suis votre coach local. Je vois vos tâches, habitudes, séries et progrès — posez-moi toutes vos questions ou touchez une suggestion.','coach.s1':'Sur quoi me concentrer aujourd’hui ?','coach.s2':'Où en sont mes habitudes ?','coach.s3':'Je me sens bloqué','coach.s4':'Montre-moi ma progression',
+    'empty.noTasksT':'Aucune tâche ici','empty.noTasksDone':'Les tâches terminées s’accumuleront ici.','empty.noTasksOpen':'Ajoutez votre première tâche pour suivre votre travail.',
+    'empty.noGoalsT':'Aucun objectif défini','empty.noGoalsD':'Définissez un objectif et faites-le avancer par pas de 10 %.',
+    'empty.noHabitsT':'Aucune habitude suivie','empty.noHabitsD':'Commencez une habitude que vous voulez rendre régulière. Pointez chaque jour pour bâtir une série.',
+    'empty.noFocusT':'Aucune séance de concentration','empty.noFocusD':'Appuyez sur Démarrer ci-dessus, ou consignez une séance passée avec le bouton Nouveau.',
+    'empty.noJournalT':'Aucune entrée pour l’instant','empty.noJournalD':'Écrivez votre première entrée quand vous voudrez réfléchir. Chaque entrée rapporte 10 XP.',
+    'empty.todayClearT':'Journée libérée','empty.todayClearD':'Tout ce qui était prévu aujourd’hui est fait. Profitez-en — ou ajoutez quelque chose de neuf.',
+    'empty.todayNothingT':'Rien de prévu pour l’instant','empty.todayNothingD':'Ajoutez une tâche, une habitude ou une séance pour la voir ici.',
+    'empty.todayEmptyT':'Rien de prévu aujourd’hui','empty.todayEmptyD':'Glissez une tâche ou une habitude dans le plan du jour pour démarrer.',
+    'empty.challengesDoneT':'Aucun défi disponible','empty.challengesDoneD':'Vous avez rejoint tous les défis disponibles pour l’instant. Les défis terminés gardent leurs +100 XP.',
+    'empty.lbOffT':'Les classements sont désactivés','empty.lbOffD':'Activez-les dans les Réglages pour voir votre rang, mondial ou par pays.',
+    'empty.noCountryT':'Aucun pays défini','empty.noCountryD':'Choisissez votre pays dans les Réglages pour rejoindre le classement par pays.',
+        'toast.levelReached':'Niveau {n} atteint — continuez','toast.challengeComplete':'Défi relevé : {t}','toast.taskAdded':'Tâche ajoutée','toast.taskAddedRem':'Tâche ajoutée avec un rappel','toast.habitCreated':'Habitude créée — pointez chaque jour','toast.goalSet':'Objectif défini','toast.sessionLogged':'Séance de {n} min consignée','toast.entrySaved':'Entrée enregistrée','toast.taskDone':'Tâche terminée : {t} (+10 XP)','toast.taskReopened':'Tâche rouverte : {t}','toast.taskDeleted':'Tâche supprimée','toast.habitDeleted':'Habitude supprimée','toast.checkin':'Pointage : {t} — {n}','toast.goalDeleted':'Objectif supprimé','toast.goalReached':'Objectif atteint : {t} (+50 XP)','toast.goalProgress':'{t} — {p} %','toast.challengeJoined':'Défi rejoint : {t}','toast.challengeRemoved':'Défi retiré','toast.entryDeleted':'Entrée supprimée','toast.profileSaved':'Profil enregistré','toast.dataReset':'Toutes les données réinitialisées','toast.sampleLoaded':'Données d’exemple chargées — explorez librement','toast.sampleOnly':'Les données d’exemple ne se chargent que dans une app vide','toast.notifEnabled':'Notifications activées','toast.notifBlocked':'Notifications bloquées — vérifiez les réglages du navigateur','toast.reminder':'Rappel : {t}','toast.sessionComplete':'Séance de {n} min terminée','toast.lbOn':'Classements activés','toast.lbOff':'Classements désactivés','toast.cloudLoaded':'Données du cloud chargées','toast.cloudNeedEmail':'Entrez d’abord votre e-mail','toast.cloudLinkSent':'Consultez votre e-mail pour le lien de connexion','toast.cloudFail':'Échec de la connexion',
+    'coach.dueToday':'aujourd’hui','coach.duePast':'déjà passé','coach.block45':'bloc de concentration de 45 minutes','coach.block25':'bloc de concentration de 25 minutes','coach.habitDone':'fait aujourd’hui ✓','coach.habitNot':'pas encore pointée aujourd’hui','coach.goalDone':' (terminé ✓)',
+    'coach.focusStart':'Commencez par « {t} » — échéance {d}. Accordez-lui un {m} et cochez-la pour gagner +10 XP.','coach.focusMore':' Il vous reste {n} éléments en attente après cela.','coach.habitsDue':'Aucune tâche à échéance, mais vos habitudes attendent un pointage : {list}. Chaque pointage vaut +15 XP.','coach.noDue':'Rien n’est dû pour le moment. Un bon prochain pas : « {t} ». Réglez-le avant que cela devienne urgent.','coach.plateClear':'Votre liste est vide — bien mérité. Profitez de l’espace pour fixer un nouvel objectif ou relever un défi et garder l’élan.',
+    'coach.noHabits':'Vous n’avez pas encore d’habitudes. Commencez par une petite routine — même « lire 10 pages » — puis développez.','coach.habitsHeader':'Voici où en sont vos habitudes :','coach.habitLine':'• {t} — série de {n} jours, {s}',
+    'coach.stuck1':'Se sentir bloqué est normal — réduisez le pas. ','coach.stuckTask':'Faites juste les 5 premières minutes de « {t} ». Commencer est le plus dur ; l’élan fait le reste.','coach.stuckNoTask':'Aucune tâche ouverte : choisissez votre plus petite habitude et pointez-la. Une victoire de 2 minutes relance la journée.','coach.stuckStreak':' Vous êtes sur une série de {n} jours — ne cassez pas la chaîne.',
+    'coach.snapshot':'Aperçu : Niveau {a} avec {b} XP · série de {c} jours · {d} tâches terminées · {e}/{f} habitudes aujourd’hui · {g} minutes de concentration au total.','coach.noGoals':'Aucun objectif pour l’instant. Ajoutez-en un et je vous aiderai à suivre votre progression — atteindre 100 % rapporte +50 XP.','coach.goalsHeader':'Vos objectifs :','coach.goalLine':'• {t} — {p} %','coach.fallback':'Je peux vous aider à planifier votre journée, suivre vos habitudes et vos séries, revoir vos objectifs ou faire un point sur vos progrès. Essayez : « sur quoi me concentrer ensuite ? »',
+    'set.push':'Notifications push','set.pushHint':'Recevez des rappels de tâches même quand l’app est fermée. Nécessite une connexion à la synchronisation.','btn.enablePush':'Activer le push','toast.pushOn':'Notifications push activées','toast.pushSignin':'Connectez-vous d’abord à la synchronisation','toast.pushUnsupported':'Le push n’est pas pris en charge par ce navigateur','toast.pushBlocked':'Notifications bloquées — vérifiez les réglages du navigateur','toast.pushFail':'Impossible d’activer le push'
+  },
+  ru: {
+    'nav.home':'Главная','nav.today':'Сегодня','nav.tasks':'Задачи','nav.goals':'Цели','nav.habits':'Привычки','nav.planner':'Планировщик','nav.focus':'Фокус','nav.progress':'Прогресс','nav.lb':'Рейтинг','nav.challenges':'Испытания','nav.journal':'Дневник','nav.coach':'ИИ-тренер','nav.profile':'Профиль','nav.settings':'Настройки',
+    'sub.today':'Ваш план на день — задачи, отметки привычек и задел на движение.',
+    'sub.tasks':'Все задачи, за которыми вы следите, собранные в одном списке.',
+    'sub.goals':'Результаты, к которым вы идёте. Подвигайте полосу прогресса по мере движения.',
+    'sub.habits':'Режимы, которые вы выстраиваете, день за днём. Отмечайтесь раз в день.',
+    'sub.planner':'Ваши следующие семь дней, собранные из запланированных задач.',
+    'sub.focus':'Сессии глубокой работы. Завершённые сессии приносят XP и питают ваш прогресс.',
+    'sub.progress':'Запись о том, как далеко вы продвинулись. Всё обновляется по вашим действиям.',
+    'sub.lb':'Сравните себя с другими, если хотите. Пока это примерные места — настоящие появятся с аккаунтами.',
+    'sub.challenges':'Короткие толчки для набора темпа. Прогресс отслеживается автоматически по вашей активности.',
+    'sub.journal':'Место для размышлений — своими словами.',
+    'sub.coach':'Спросите о своём дне, целях или о том, за что взяться дальше. Работает на этом устройстве, без интернета.',
+    'sub.profile':'Необязательно — добавляйте столько, сколько хотите. Сохраняется на этом устройстве.',
+    'sub.settings':'Управляйте тем, как выглядит, работает и делится вашим прогрессом ASCEND.',
+    'greet.morning':'Доброе утро','greet.afternoon':'Добрый день','greet.evening':'Добрый вечер',
+    'hero.sub':'Построим день — один осознанный шаг за раз.',
+    'hero.waiting':'Сегодня вас ждут {a} и {b}. Маленькие шаги — каждый день.',
+    'hero.clear':'Сегодня всё чисто. Хорошее время спланировать завтра или записать сессию фокуса.',
+    'word.task':'задача','word.tasks':'задачи','word.habit':'привычка','word.habits':'привычки',
+    'stat.level':'Уровень','stat.totalXp':'Всего XP','stat.dayStreak':'Дней подряд','stat.openTasks':'Открытые задачи','stat.tasksDone':'Выполненные задачи','stat.focusTime':'Время фокуса','stat.checkins':'Отметки привычек',
+    'btn.new':'Создать','btn.quickAdd':'Быстрое добавление','btn.viewToday':'Открыть сегодня','btn.trySample':'Попробовать демо-данные','btn.addSomething':'Добавить что-нибудь','btn.addFirstTask':'Добавьте первую задачу','btn.planToday':'Спланировать сегодня','btn.addTask':'Добавить задачу','btn.addGoal':'Добавить цель','btn.addHabit':'Добавить привычку','btn.logSession':'Записать сессию','btn.writeEntry':'Написать запись','btn.join':'Присоединиться','btn.saveProfile':'Сохранить профиль','btn.clear':'Очистить','btn.save':'Сохранить','btn.cancel':'Отмена','btn.enableNotifs':'Включить уведомления','btn.notifsOn':'Уведомления включены','btn.notifsBlocked':'Заблокированы в браузере','btn.goToSettings':'Перейти в настройки','btn.eraseData':'Стереть данные','btn.start':'Старт','btn.pause':'Пауза','btn.reset':'Сброс','btn.search':'Искать','btn.askCoach':'Спросите тренера…',
+    'head.todaysFocus':'Фокус дня','head.recentSessions':'Недавние сессии','head.last7':'Последние 7 дней — заработано XP','head.levelProgress':'Прогресс уровня','head.yourChallenges':'Ваши испытания','head.takeChallenge':'Возьмите испытание','head.tasksToday':'Задачи на сегодня','head.habitCheckins':'Отметки привычек','head.completedToday':'Выполнено сегодня',
+    'modal.new':'Новая {type}','modal.title':'Название','modal.type':'Тип','modal.notes':'Заметки','modal.schedule':'Расписание','modal.remindMe':'Напомнить (необязательно)','modal.length':'Длительность','modal.mood':'Настроение','modal.minutesOpt':'{n} минут',
+    'type.task':'Задача','type.habit':'Привычка','type.goal':'Цель','type.session':'Сессия фокуса','type.entry':'Запись в дневнике',
+    'style.deep':'Длинные блоки фокуса','style.small':'Маленькие постоянные шаги','style.deadline':'По дедлайнам','style.flexible':'Гибко и интуитивно',
+    'sched.today':'Сегодня','sched.tomorrow':'Завтра','sched.laterWeek':'Позже на этой неделе','sched.someday':'Когда-нибудь',
+    'mood.great':'Отлично','mood.good':'Хорошо','mood.okay':'Нормально','mood.rough':'Тяжело',
+    'tag.today':'Сегодня','tag.tomorrow':'Завтра','tag.someday':'Когда-нибудь','tag.daily':'Ежедневно','tag.active':'Активно','tag.done':'Готово · +100 XP','tag.reminder':'Напоминание','tag.you':'вы','tag.plusXp':'+{n} XP',
+    'label.dayStreak':'серия {n} дн.','label.checkinsTotal':'всего отметок: {n}','label.minDeep':'{n} мин глубокой работы','label.ofTotal':'{a} из {b}','label.lvXp':'{a} XP · Ур. {b}',
+    'chrome.levelN':'Уровень {n}','chrome.levelXp':'Уровень {a} · {b} XP','progress.toNext':'{a} / {b} XP до уровня {c}',
+    'lb.global':'Глобальный','lb.country':'Страна',
+    'profile.addName':'Добавьте имя в Профиле','profile.avatarHint':'Отображается рядом с вашим именем по всему приложению.','profile.displayName':'Отображаемое имя','profile.country':'Страна','profile.bio':'Короткая биография','profile.goals':'Главные цели','profile.styleLabel':'Предпочитаемый стиль продуктивности',
+        'set.appearance':'Внешний вид','set.appearanceHint':'Двенадцать тем — шесть тёмных, шесть светлых. Применяется сразу и сохраняется на этом устройстве.','set.language':'Язык','set.languageHint':'Задаёт язык и направление интерфейса. Языки с письмом справа налево, например арабский и урду, зеркалят макет.','set.leaderboards':'Показывать в рейтингах','set.leaderboardsHint':'Делитесь уровнем и XP в глобальном и страновом рейтингах.','set.reminders':'Напоминания','set.country':'Страна','set.countryHint':'Только для странового рейтинга. Никогда не определяется автоматически.','set.aiProvider':'ИИ-провайдер','set.aiProviderHint':'ASCEND Local AI работает на этом устройстве. Подключение к серверу появится позже.','set.resetData':'Сбросить все данные','set.resetDataHint':'Стирает всё, что хранится на этом устройстве, и начинает с чистого листа. Это необратимо.','set.notifHintDefault':'Разрешите уведомления, чтобы напоминания о задачах доходили до вас. Спросят один раз.','set.notifHintGranted':'Напоминания будут приходить как системные уведомления, даже когда вкладка в фоне.','set.notifHintDenied':'Уведомления для этого сайта заблокированы. Включите их в настройках браузера.',
+    'coach.intro':'Я ваш локальный тренер. Вижу ваши задачи, привычки, серии и прогресс — спрашивайте о чём угодно или нажмите подсказку ниже.','coach.s1':'На чём сосредоточиться сегодня?','coach.s2':'Как идут мои привычки?','coach.s3':'Я застрял','coach.s4':'Покажи мой прогресс',
+    'empty.noTasksT':'Задач здесь нет','empty.noTasksDone':'Выполненные задачи будут собираться здесь.','empty.noTasksOpen':'Добавьте первую задачу, чтобы начать вести дела.',
+    'empty.noGoalsT':'Цели не заданы','empty.noGoalsD':'Задайте цель и двигайте её шагами по 10%.',
+    'empty.noHabitsT':'Привычки не отслеживаются','empty.noHabitsD':'Начните привычку, которую хотите закрепить. Отмечайтесь ежедневно, чтобы растить серию.',
+    'empty.noFocusT':'Сессий фокуса пока нет','empty.noFocusD':'Нажмите «Старт» выше или запишите прошлую сессию кнопкой «Создать».',
+    'empty.noJournalT':'Записей пока нет','empty.noJournalD':'Напишите первую запись, когда захотите поразмышлять. Каждая запись даёт 10 XP.',
+    'empty.todayClearT':'Сегодня всё чисто','empty.todayClearD':'Всё запланированное на сегодня сделано. Наслаждайтесь — или добавьте что-то новое.',
+    'empty.todayNothingT':'Ничего не запланировано','empty.todayNothingD':'Добавьте задачу, привычку или сессию фокуса — они появятся здесь.',
+    'empty.todayEmptyT':'На сегодня ничего не запланировано','empty.todayEmptyD':'Перенесите задачу или привычку в план на сегодня, чтобы начать.',
+    'empty.challengesDoneT':'Испытаний нет','empty.challengesDoneD':'Вы присоединились ко всем доступным испытаниям. Завершённые сохраняют свои +100 XP.',
+    'empty.lbOffT':'Рейтинги выключены','empty.lbOffD':'Включите их в настройках, чтобы увидеть своё место в мире или по стране.',
+    'empty.noCountryT':'Страна не выбрана','empty.noCountryD':'Выберите страну в настройках, чтобы участвовать в страновом рейтинге.',
+        'toast.levelReached':'Достигнут уровень {n} — продолжайте','toast.challengeComplete':'Испытание пройдено: {t}','toast.taskAdded':'Задача добавлена','toast.taskAddedRem':'Задача добавлена с напоминанием','toast.habitCreated':'Привычка создана — отмечайтесь ежедневно','toast.goalSet':'Цель задана','toast.sessionLogged':'Записана сессия на {n} мин','toast.entrySaved':'Запись сохранена','toast.taskDone':'Задача выполнена: {t} (+10 XP)','toast.taskReopened':'Задача снова открыта: {t}','toast.taskDeleted':'Задача удалена','toast.habitDeleted':'Привычка удалена','toast.checkin':'Отмечено: {t} — {n}','toast.goalDeleted':'Цель удалена','toast.goalReached':'Цель достигнута: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'Испытание начато: {t}','toast.challengeRemoved':'Испытание убрано','toast.entryDeleted':'Запись удалена','toast.profileSaved':'Профиль сохранён','toast.dataReset':'Все данные сброшены','toast.sampleLoaded':'Демо-данные загружены — исследуйте свободно','toast.sampleOnly':'Демо-данные загружаются только в пустое приложение','toast.notifEnabled':'Уведомления включены','toast.notifBlocked':'Уведомления заблокированы — проверьте настройки браузера','toast.reminder':'Напоминание: {t}','toast.sessionComplete':'Сессия на {n} мин завершена','toast.lbOn':'Рейтинги включены','toast.lbOff':'Рейтинги выключены','toast.cloudLoaded':'Облачные данные загружены','toast.cloudNeedEmail':'Сначала введите свой e-mail','toast.cloudLinkSent':'Проверьте почту — там ссылка для входа','toast.cloudFail':'Не удалось войти',
+    'coach.dueToday':'сегодня','coach.duePast':'срок уже прошёл','coach.block45':'блок фокуса на 45 минут','coach.block25':'блок фокуса на 25 минут','coach.habitDone':'сделано сегодня ✓','coach.habitNot':'сегодня ещё не отмечено','coach.goalDone':' (завершена ✓)',
+    'coach.focusStart':'Начните с «{t}» — срок {d}. Выделите {m} и отметьте выполнение ради +10 XP.','coach.focusMore':' После этого вас ждёт ещё {n}.','coach.habitsDue':'Задач к сроку нет, но привычки ждут отметки: {list}. Каждая отметка — +15 XP.','coach.noDue':'Прямо сейчас ничего не горит. Хороший следующий шаг: «{t}». Разберитесь, пока не стало срочным.','coach.plateClear':'Ваш список пуст — заслуженно. Используйте свободное время, чтобы поставить новую цель или присоединиться к испытанию и удержать темп.',
+    'coach.noHabits':'Вы ещё не добавили привычек. Начните с одной маленькой — хотя бы «читать 10 страниц» — и наращивайте.','coach.habitsHeader':'Вот как идут ваши привычки:','coach.habitLine':'• {t} — серия {n} дн., {s}',
+    'coach.stuck1':'Застревать — это нормально — уменьшите шаг. ','coach.stuckTask':'Сделайте только первые 5 минут «{t}». Начать — самое трудное; дальше темп поведёт сам.','coach.stuckNoTask':'Открытых задач нет — выберите самую маленькую привычку и отметьте её. Победа за 2 минуты перезапускает день.','coach.stuckStreak':' У вас серия из {n} дн. — не рвите цепочку.',
+    'coach.snapshot':'Срез: Уровень {a}, {b} XP · серия {c} дн. · {d} задач выполнено · {e}/{f} привычек сегодня · {g} минут фокуса всего.','coach.noGoals':'Целей пока нет. Добавьте одну, и я помогу отслеживать прогресс — 100% дают +50 XP.','coach.goalsHeader':'Ваши цели:','coach.goalLine':'• {t} — {p}%','coach.fallback':'Я помогу спланировать день, проверить привычки и серии, пересмотреть цели или показать срез прогресса. Спросите: «на чём сосредоточиться дальше?»',
+    'set.push':'Push-уведомления','set.pushHint':'Получайте напоминания о задачах даже при закрытом приложении. Нужен вход в облачную синхронизацию.','btn.enablePush':'Включить push','toast.pushOn':'Push-уведомления включены','toast.pushSignin':'Сначала войдите в облачную синхронизацию','toast.pushUnsupported':'Push не поддерживается этим браузером','toast.pushBlocked':'Уведомления заблокированы — проверьте настройки браузера','toast.pushFail':'Не удалось включить push'
   }
   };
 
@@ -2332,51 +2532,56 @@
 
     if(/focus|what should|next|today|plan|priorit/.test(s)){
       if(due.length){
-        return 'Start with "' + due[0].title + '" — it\'s due ' + (due[0].due === today() ? 'today' : 'already passed') +
-          '. Give it a ' + (state.profile.style === 'Deep focus blocks' ? '45-minute focus block' : '25-minute focus block') +
-          ' and check it off for +10 XP.' + (due.length > 1 ? ' You have ' + (due.length - 1) + ' more item' + (due.length > 2 ? 's' : '') + ' waiting after that.' : '');
+        return trf('coach.focusStart', {
+          t: due[0].title,
+          d: due[0].due === today() ? tr('coach.dueToday') : tr('coach.duePast'),
+          m: state.profile.style === 'Deep focus blocks' ? tr('coach.block45') : tr('coach.block25')
+        }) + (due.length > 1 ? trf('coach.focusMore', { n: due.length - 1 }) : '');
       }
       if(habits.some(function(h){ return h.checkins.indexOf(today()) === -1; })){
-        return 'No tasks are due, but you still have habits to check in: ' +
-          habits.filter(function(h){ return h.checkins.indexOf(today()) === -1; })
-            .map(function(h){ return '"' + h.title + '"'; }).join(', ') + '. Each check-in is +15 XP.';
+        return trf('coach.habitsDue', {
+          list: habits.filter(function(h){ return h.checkins.indexOf(today()) === -1; })
+            .map(function(h){ return '"' + h.title + '"'; }).join(', ')
+        });
       }
       if(tasks.length){
-        return 'Nothing is due right now. A good next step: "' + tasks[0].title + '". Knock it out before something becomes urgent.';
+        return trf('coach.noDue', { t: tasks[0].title });
       }
-      return 'Your plate is clear — well earned. Use the free space to set a new goal or join a challenge and keep the momentum.';
+      return tr('coach.plateClear');
     }
     if(/habit|streak|routine|consist/.test(s)){
-      if(!habits.length) return 'You haven\'t added any habits yet. Start with one small routine — even "read 10 pages" — and build from there.';
-      return 'Here\'s where your habits stand:\n' + habits.map(function(h){
+      if(!habits.length) return tr('coach.noHabits');
+      return tr('coach.habitsHeader') + '\n' + habits.map(function(h){
         var doneToday = h.checkins.indexOf(today()) !== -1;
-        return '• ' + h.title + ' — ' + habitStreak(h) + '-day streak, ' + (doneToday ? 'done today ✓' : 'not checked in yet');
+        return trf('coach.habitLine', { t: h.title, n: habitStreak(h), s: doneToday ? tr('coach.habitDone') : tr('coach.habitNot') });
       }).join('\n');
     }
     if(/stuck|motivat|lazy|tired|hard|overwhelm/.test(s)){
       var tiny = tasks.filter(function(t){ return !t.done; })[0];
-      var msg = 'Feeling stuck is normal — shrink the step. ';
-      if(tiny) msg += 'Do just the first 5 minutes of "' + tiny.title + '". Starting is the hard part; momentum handles the rest.';
-      else msg += 'There are no open tasks, so pick your smallest habit and check it in. A 2-minute win resets the day.';
+      var msg = tr('coach.stuck1');
+      if(tiny) msg += trf('coach.stuckTask', { t: tiny.title });
+      else msg += tr('coach.stuckNoTask');
       var st = currentStreak();
-      if(st > 1) msg += ' You\'re on a ' + st + '-day streak — don\'t break the chain.';
+      if(st > 1) msg += trf('coach.stuckStreak', { n: st });
       return msg;
     }
     if(/progress|xp|level|stats|how am i/.test(s)){
-      return 'Snapshot: Level ' + levelOf(state.xp) + ' with ' + state.xp + ' XP · ' + currentStreak() + '-day streak · ' +
-        state.tasks.filter(function(t){ return t.done; }).length + ' tasks completed · ' +
-        habits.filter(function(h){ return h.checkins.indexOf(today()) !== -1; }).length + '/' + habits.length + ' habits done today · ' +
-        state.sessions.reduce(function(a,se){ return a + se.minutes; }, 0) + ' total focus minutes.';
+      return trf('coach.snapshot', {
+        a: levelOf(state.xp), b: state.xp, c: currentStreak(),
+        d: state.tasks.filter(function(t){ return t.done; }).length,
+        e: habits.filter(function(h){ return h.checkins.indexOf(today()) !== -1; }).length,
+        f: habits.length,
+        g: state.sessions.reduce(function(a,se){ return a + se.minutes; }, 0)
+      });
     }
     if(/goal/.test(s)){
-      if(!state.goals.length) return 'No goals set yet. Add one and I\'ll help you track progress toward it — reaching 100% earns +50 XP.';
-      return 'Your goals:\n' + state.goals.map(function(g){
-        return '• ' + g.title + ' — ' + g.progress + '%' + (g.progress >= 100 ? ' (complete ✓)' : '');
+      if(!state.goals.length) return tr('coach.noGoals');
+      return tr('coach.goalsHeader') + '\n' + state.goals.map(function(g){
+        return trf('coach.goalLine', { t: g.title, p: g.progress }) + (g.progress >= 100 ? tr('coach.goalDone') : '');
       }).join('\n');
     }
-    return 'I can help you plan your day, check on habits and streaks, review your goals, or give you a progress snapshot. Try asking "what should I focus on next?"';
+    return tr('coach.fallback');
   }
-
   function aiSend(text){
     text = text.trim();
     if(!text) return;
@@ -2832,6 +3037,50 @@
       });
     }catch(e){}
   }
+
+  /* ---------- Push notifications ---------- */
+  var VAPID_PUBLIC_KEY = 'BBrUmLfuHQ6JzU26t_8u5pcJJHByFFDCxc8ZZrdpn80RTTObwyzeDdxyp9hVRO1qhLUsaSdpmVOt6LzVwmI6vcc';
+
+  function urlB64ToUint8Array(b64){
+    var pad = '='.repeat((4 - b64.length % 4) % 4);
+    var base = (b64 + pad).replace(/-/g, '+').replace(/_/g, '/');
+    var raw = window.atob(base);
+    var arr = new Uint8Array(raw.length);
+    for(var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+    return arr;
+  }
+
+  async function enablePush(){
+    if(!('serviceWorker' in navigator) || !('PushManager' in window)){
+      showToast(tr('toast.pushUnsupported'));
+      return;
+    }
+    if(!sb || !cloudUser){
+      showToast(tr('toast.pushSignin'));
+      return;
+    }
+    var btn = $('#pushBtn');
+    if(btn) btn.disabled = true;
+    try{
+      var reg = await navigator.serviceWorker.register('./sw.js');
+      await navigator.serviceWorker.ready;
+      var perm = await Notification.requestPermission();
+      if(perm !== 'granted'){
+        showToast(tr('toast.pushBlocked'));
+        return;
+      }
+      var sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY) });
+      var res = await sb.from('push_subscriptions').upsert({ endpoint: sub.endpoint, user_id: cloudUser.id, subscription: sub });
+      if(res.error) throw res.error;
+      showToast(tr('toast.pushOn'), 'success');
+    }catch(e){
+      showToast(tr('toast.pushFail'));
+    }finally{
+      if(btn) btn.disabled = false;
+    }
+  }
+  var pushBtnEl = $('#pushBtn');
+  if(pushBtnEl) pushBtnEl.addEventListener('click', function(){ enablePush(); });
 
   /* ---------- Orchestration & boot ---------- */
   function renderPage(id){
