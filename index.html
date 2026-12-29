@@ -340,6 +340,8 @@
   .avatar-lg{ width:56px; height:56px; }
   .avatar-lg svg{ width:24px; height:24px; }
   .avatar-initials{ font-size:var(--fs-md); font-weight:600; color:var(--accent); letter-spacing:0.04em; }
+  .avatar img{ width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; }
+  .avatar-editable{ cursor:pointer; }
 
   .workspace{ flex:1; overflow-y:auto; padding:var(--space-6); }
   .page{ display:none; max-width:820px; }
@@ -878,12 +880,13 @@
         <div class="page-head"><p class="page-head-sub" data-i18n="sub.profile">Optional &mdash; add as much or as little as you'd like. Saved on this device.</p></div>
         <form class="form-panel" id="profileForm">
           <div class="form-row-avatar">
-            <span class="avatar avatar-lg" id="profileAvatar">
+            <span class="avatar avatar-lg avatar-editable" id="profileAvatar" title="Change photo">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M4.6 20c1.4-3.6 4.1-5.4 7.4-5.4s6 1.8 7.4 5.4"/></svg>
             </span>
             <div>
               <p class="form-row-label" id="profileNameLine">Avatar</p>
               <p class="form-row-hint" data-i18n="profile.avatarHint">Shown next to your name across the app.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="avatarRemove" data-i18n="profile.removePhoto" style="display:none; margin-top:8px;">Remove photo</button>
             </div>
           </div>
 
@@ -1203,6 +1206,7 @@
     'empty.challengesDoneT':'No challenges available','empty.challengesDoneD':'You have joined every challenge for now. Completed ones keep their +100 XP.',
     'empty.lbOffT':'Leaderboards are off','empty.lbOffD':'Turn them on in Settings to see how you rank, globally or by country.',
     'empty.noCountryT':'No country set','empty.noCountryD':'Pick your country in Settings to join the country leaderboard.',
+    'profile.removePhoto':'Remove photo','toast.photoSaved':'Photo updated','toast.photoRemoved':'Photo removed','toast.photoFail':'Could not read that image',
     'coach.dueToday':'today','coach.duePast':'already passed','coach.block45':'45-minute focus block','coach.block25':'25-minute focus block','coach.habitDone':'done today \u2713','coach.habitNot':'not checked in yet','coach.goalDone':' (complete \u2713)',
     'coach.focusStart':'Start with "{t}" \u2014 it\'s due {d}. Give it a {m} and check it off for +10 XP.','coach.focusMore':' You have {n} more items waiting after that.','coach.habitsDue':'No tasks are due, but you still have habits to check in: {list}. Each check-in is +15 XP.','coach.noDue':'Nothing is due right now. A good next step: "{t}". Knock it out before something becomes urgent.','coach.plateClear':'Your plate is clear \u2014 well earned. Use the free space to set a new goal or join a challenge and keep the momentum.',
     'coach.noHabits':'You haven\'t added any habits yet. Start with one small routine \u2014 even "read 10 pages" \u2014 and build from there.','coach.habitsHeader':'Here\'s where your habits stand:','coach.habitLine':'\u2022 {t} \u2014 {n}-day streak, {s}',
@@ -1257,6 +1261,7 @@
     'empty.challengesDoneT':'কোনো চ্যালেঞ্জ নেই','empty.challengesDoneD':'এই মুহূর্তে সব চ্যালেঞ্জ আপনি গ্রহণ করেছেন। সম্পন্নগুলোর +100 XP থাকবে।',
     'empty.lbOffT':'লিডারবোর্ড বন্ধ আছে','empty.lbOffD':'আপনার অবস্থান দেখতে সেটিংস থেকে চালু করুন — গ্লোবাল বা দেশভিত্তিক।',
     'empty.noCountryT':'দেশ নির্বাচিত নয়','empty.noCountryD':'দেশভিত্তিক লিডারবোর্ডে যোগ দিতে সেটিংসে দেশ বেছে নিন।',
+    'profile.removePhoto':'ছবি সরান','toast.photoSaved':'ছবি আপডেট হয়েছে','toast.photoRemoved':'ছবি সরানো হয়েছে','toast.photoFail':'ছবিটি পড়া যায়নি',
     'coach.dueToday':'আজ','coach.duePast':'সময় পেরিয়ে গেছে','coach.block45':'৪৫ মিনিটের ফোকাস ব্লক','coach.block25':'২৫ মিনিটের ফোকাস ব্লক','coach.habitDone':'আজ সম্পন্ন ✓','coach.habitNot':'আজ এখনো চেক-ইন হয়নি','coach.goalDone':' (সম্পূর্ণ ✓)',
     'coach.focusStart':'"{t}" দিয়ে শুরু করুন — এর সময় {d}। একটি {m} দিন এবং টিক দিয়ে +10 XP নিন।','coach.focusMore':' এর পরে আরও {n}টি কাজ অপেক্ষমাণ আছে।','coach.habitsDue':'এখন কোনো কাজের সময় নেই, তবে এখনো হ্যাবিটে চেক-ইন করতে হবে: {list}। প্রতিটি চেক-ইনে +15 XP।','coach.noDue':'এখন কিছুই বাকি নেই। ভালো পরবর্তী ধাপ: "{t}"। জরুরি হয়ে যাওয়ার আগেই সেটা সেরে ফেলুন।','coach.plateClear':'আপনার তালিকা একদম ফাঁকা — দুর্দান্ত! এই সময়ে নতুন একটি লক্ষ্য ঠিক করুন বা চ্যালেঞ্জে যোগ দিন, ধারা ধরে রাখুন।',
     'coach.noHabits':'এখনো কোনো হ্যাবিট যোগ করেননি। ছোট একটি অভ্যাস দিয়ে শুরু করুন — যেমন "১০ পাতা পড়া" — তারপর বাড়ান।','coach.habitsHeader':'আপনার হ্যাবিটগুলোর বর্তমান অবস্থা:','coach.habitLine':'• {t} — {n} দিনের ধারা, {s}',
@@ -1311,6 +1316,7 @@
     'empty.challengesDoneT':'कोई चुनौती उपलब्ध नहीं','empty.challengesDoneD':'अभी आप सभी चुनौतियाँ चुन चुके हैं। पूर्ण वालों का +100 XP बना रहेगा।',
     'empty.lbOffT':'लीडरबोर्ड बंद हैं','empty.lbOffD':'अपनी रैंक देखने के लिए सेटिंग्स से चालू करें — ग्लोबल या देश।',
     'empty.noCountryT':'देश चयनित नहीं','empty.noCountryD':'देश लीडरबोर्ड में शामिल होने के लिए सेटिंग्स में देश चुनें।',
+    'profile.removePhoto':'फ़ोटो हटाएँ','toast.photoSaved':'फ़ोटो अपडेट हो गई','toast.photoRemoved':'फ़ोटो हटा दी गई','toast.photoFail':'वह तस्वीर पढ़ी नहीं जा सकी',
     'coach.dueToday':'आज','coach.duePast':'समय निकल चुका है','coach.block45':'45-मिनट का फ़ोकस ब्लॉक','coach.block25':'25-मिनट का फ़ोकस ब्लॉक','coach.habitDone':'आज पूरा ✓','coach.habitNot':'आज अभी चेक-इन नहीं','coach.goalDone':' (पूर्ण ✓)',
     'coach.focusStart':'"{t}" से शुरुआत करें — इसका समय {d}। एक {m} दें और टिक करके +10 XP लें।','coach.focusMore':' उसके बाद और {n} काम इंतज़ार कर रहे हैं।','coach.habitsDue':'अभी कोई काम देय नहीं है, पर आदतों में चेक-इन बाकी है: {list}। हर चेक-इन पर +15 XP।','coach.noDue':'अभी कुछ भी देय नहीं है। अच्छा अगला कदम: "{t}"। कुछ ज़रूरी होने से पहले इसे निपटा दें।','coach.plateClear':'आपकी सूची बिल्कुल खाली है — शाबाश! इस समय में नया लक्ष्य बनाएं या चुनौती से जुड़ें और रफ़्तार बनाए रखें।',
     'coach.noHabits':'आपने अभी कोई आदत नहीं जोड़ी है। एक छोटी दिनचर्या से शुरू करें — जैसे "10 पेज पढ़ना" — और आगे बढ़ें।','coach.habitsHeader':'आपकी आदतों की मौजूदा स्थिति:','coach.habitLine':'• {t} — {n} दिन की लय, {s}',
@@ -1365,6 +1371,7 @@
     'empty.challengesDoneT':'کوئی چیلنج دستیاب نہیں','empty.challengesDoneD':'ابھی آپ تمام چیلنجز اپنا چکے ہیں۔ مکمل والوں کا +100 XP رہے گا۔',
     'empty.lbOffT':'لیڈر بورڈ بند ہیں','empty.lbOffD':'اپنا درجہ دیکھنے کے لیے ترتیبات سے آن کریں — عالمی یا ملکی۔',
     'empty.noCountryT':'ملک منتخب نہیں','empty.noCountryD':'ملکی لیڈر بورڈ میں شامل ہونے کے لیے ترتیبات میں ملک چنیں۔',
+    'profile.removePhoto':'تصویر ہٹائیں','toast.photoSaved':'تصویر اپ ڈیٹ ہو گئی','toast.photoRemoved':'تصویر ہٹا دی گئی','toast.photoFail':'وہ تصویر پڑھی نہیں جا سکی',
     'coach.dueToday':'آج','coach.duePast':'وقت گزر چکا ہے','coach.block45':'45 منٹ کا فوکس بلاک','coach.block25':'25 منٹ کا فوکس بلاک','coach.habitDone':'آج مکمل ✓','coach.habitNot':'آج ابھی چیک اِن نہیں','coach.goalDone':' (مکمل ✓)',
     'coach.focusStart':'"{t}" سے آغاز کریں — اس کا وقت {d} ہے۔ ایک {m} دیں اور ٹِک کر کے +10 XP حاصل کریں۔','coach.focusMore':' اس کے بعد مزید {n} کام انتظار میں ہیں۔','coach.habitsDue':'ابھی کوئی کام due نہیں، لیکن عادات میں چیک اِن باقی ہے: {list}۔ ہر چیک اِن پر +15 XP۔','coach.noDue':'ابھی کچھ بھی due نہیں۔ اچھا اگلا قدم: "{t}"۔ کچھ اہم ہونے سے پہلے اسے مکمل کر لیں۔','coach.plateClear':'آپ کی فہرست بالکل خالی ہے — شاباش! اس وقت میں نیا ہدف بنائیں یا چیلنج میں شامل ہوں اور رفتار برقرار رکھیں۔',
     'coach.noHabits':'آپ نے ابھی کوئی عادت شامل نہیں کی۔ ایک چھوٹی روٹین سے شروع کریں — جیسے "10 صفحے پڑھنا" — اور آگے بڑھیں۔','coach.habitsHeader':'آپ کی عادات کی موجودہ صورت:','coach.habitLine':'• {t} — {n} دن کا سلسلہ، {s}',
@@ -1419,6 +1426,7 @@
     'empty.challengesDoneT':'لا تحديات متاحة','empty.challengesDoneD':'لقد انضممت لكل التحديات حالياً. المكتملة تحتفظ بـ +100 XP.',
     'empty.lbOffT':'لوحة الصدارة معطلة','empty.lbOffD':'فعّلها من الإعدادات لترى ترتيبك عالمياً أو بحسب الدولة.',
     'empty.noCountryT':'لم تُحدد الدولة','empty.noCountryD':'اختر دولتك من الإعدادات للانضمام للوحة صدارة الدول.',
+    'profile.removePhoto':'إزالة الصورة','toast.photoSaved':'تم تحديث الصورة','toast.photoRemoved':'تمت إزالة الصورة','toast.photoFail':'تعذّر قراءة هذه الصورة',
     'coach.dueToday':'اليوم','coach.duePast':'انتهى موعده','coach.block45':'جلسة تركيز 45 دقيقة','coach.block25':'جلسة تركيز 25 دقيقة','coach.habitDone':'منجز اليوم ✓','coach.habitNot':'لم يُسجَّل اليوم','coach.goalDone':' (مكتمل ✓)',
     'coach.focusStart':'ابدأ بـ"{t}" — موعده {d}. اختر له {m} وأكمله لتكسب +10 XP.','coach.focusMore':' لديك {n} مهام أخرى تنتظرك بعده.','coach.habitsDue':'لا مهام مستحقة الآن، لكن لا يزال عليك تسجيل عاداتك: {list}. كل تسجيل يمنحك +15 XP.','coach.noDue':'لا شيء مستحق الآن. خطوة تالية جيدة: "{t}". أنجزها قبل أن تصبح عاجلة.','coach.plateClear':'قائمتك فارغة تمامًا — أُحييك! استخدم الوقت المتاح لوضع هدف جديد أو الانضمام لتحدٍّ وواصل الزخم.',
     'coach.noHabits':'لم تُضِف أي عادات بعد. ابدأ بروتين صغير — مثل "قراءة 10 صفحات" — ثم توسّع.','coach.habitsHeader':'إليك حالة عاداتك:','coach.habitLine':'• {t} — سلسلة {n} يوم، {s}',
@@ -1474,6 +1482,7 @@
     'empty.lbOffT':'Las clasificaciones están desactivadas','empty.lbOffD':'Actívalas en Ajustes para ver tu puesto, global o por país.',
     'empty.noCountryT':'Sin país','empty.noCountryD':'Elige tu país en Ajustes para unirte a la clasificación por países.',
         'toast.levelReached':'Nivel {n} alcanzado — sigue así','toast.challengeComplete':'Desafío completado: {t}','toast.taskAdded':'Tarea añadida','toast.taskAddedRem':'Tarea añadida con recordatorio','toast.habitCreated':'Hábito creado — regístralo a diario','toast.goalSet':'Meta fijada','toast.sessionLogged':'Sesión de {n} min registrada','toast.entrySaved':'Entrada guardada','toast.taskDone':'Tarea hecha: {t} (+10 XP)','toast.taskReopened':'Tarea reabierta: {t}','toast.taskDeleted':'Tarea eliminada','toast.habitDeleted':'Hábito eliminado','toast.checkin':'Registrado: {t} — {n}','toast.goalDeleted':'Meta eliminada','toast.goalReached':'Meta alcanzada: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'Te uniste al desafío: {t}','toast.challengeRemoved':'Desafío eliminado','toast.entryDeleted':'Entrada eliminada','toast.profileSaved':'Perfil guardado','toast.dataReset':'Todos los datos restablecidos','toast.sampleLoaded':'Datos de ejemplo cargados — explóralos con libertad','toast.sampleOnly':'Los datos de ejemplo solo se cargan en una app vacía','toast.notifEnabled':'Notificaciones activadas','toast.notifBlocked':'Notificaciones bloqueadas — revisa los ajustes del navegador','toast.reminder':'Recordatorio: {t}','toast.sessionComplete':'Sesión de {n} min completada','toast.lbOn':'Clasificaciones activadas','toast.lbOff':'Clasificaciones desactivadas','toast.cloudLoaded':'Datos de la nube cargados','toast.cloudNeedEmail':'Escribe primero tu correo','toast.cloudLinkSent':'Revisa tu correo para el enlace de acceso','toast.cloudFail':'Error de inicio de sesión',
+    'profile.removePhoto':'Quitar foto','toast.photoSaved':'Foto actualizada','toast.photoRemoved':'Foto eliminada','toast.photoFail':'No se pudo leer esa imagen',
     'coach.dueToday':'hoy','coach.duePast':'ya pasó','coach.block45':'bloque de enfoque de 45 minutos','coach.block25':'bloque de enfoque de 25 minutos','coach.habitDone':'hecho hoy ✓','coach.habitNot':'aún sin registrar hoy','coach.goalDone':' (completa ✓)',
     'coach.focusStart':'Empieza con "{t}" — vence {d}. Dale un {m} y márcalo para ganar +10 XP.','coach.focusMore':' Te quedan {n} elementos más en espera.','coach.habitsDue':'No hay tareas vencidas, pero aún tienes hábitos por registrar: {list}. Cada registro da +15 XP.','coach.noDue':'Nada vence ahora mismo. Un buen siguiente paso: "{t}". Acábalo antes de que se vuelva urgente.','coach.plateClear':'Tu lista está despejada — bien merecida. Aprovecha el espacio para fijar una meta nueva o unirte a un desafío y mantener el impulso.',
     'coach.noHabits':'Aún no has añadido hábitos. Empieza con una rutina pequeña — incluso "leer 10 páginas" — y crece desde ahí.','coach.habitsHeader':'Así están tus hábitos:','coach.habitLine':'• {t} — racha de {n} días, {s}',
@@ -1528,6 +1537,7 @@
     'empty.lbOffT':'Les classements sont désactivés','empty.lbOffD':'Activez-les dans les Réglages pour voir votre rang, mondial ou par pays.',
     'empty.noCountryT':'Aucun pays défini','empty.noCountryD':'Choisissez votre pays dans les Réglages pour rejoindre le classement par pays.',
         'toast.levelReached':'Niveau {n} atteint — continuez','toast.challengeComplete':'Défi relevé : {t}','toast.taskAdded':'Tâche ajoutée','toast.taskAddedRem':'Tâche ajoutée avec un rappel','toast.habitCreated':'Habitude créée — pointez chaque jour','toast.goalSet':'Objectif défini','toast.sessionLogged':'Séance de {n} min consignée','toast.entrySaved':'Entrée enregistrée','toast.taskDone':'Tâche terminée : {t} (+10 XP)','toast.taskReopened':'Tâche rouverte : {t}','toast.taskDeleted':'Tâche supprimée','toast.habitDeleted':'Habitude supprimée','toast.checkin':'Pointage : {t} — {n}','toast.goalDeleted':'Objectif supprimé','toast.goalReached':'Objectif atteint : {t} (+50 XP)','toast.goalProgress':'{t} — {p} %','toast.challengeJoined':'Défi rejoint : {t}','toast.challengeRemoved':'Défi retiré','toast.entryDeleted':'Entrée supprimée','toast.profileSaved':'Profil enregistré','toast.dataReset':'Toutes les données réinitialisées','toast.sampleLoaded':'Données d’exemple chargées — explorez librement','toast.sampleOnly':'Les données d’exemple ne se chargent que dans une app vide','toast.notifEnabled':'Notifications activées','toast.notifBlocked':'Notifications bloquées — vérifiez les réglages du navigateur','toast.reminder':'Rappel : {t}','toast.sessionComplete':'Séance de {n} min terminée','toast.lbOn':'Classements activés','toast.lbOff':'Classements désactivés','toast.cloudLoaded':'Données du cloud chargées','toast.cloudNeedEmail':'Entrez d’abord votre e-mail','toast.cloudLinkSent':'Consultez votre e-mail pour le lien de connexion','toast.cloudFail':'Échec de la connexion',
+    'profile.removePhoto':'Supprimer la photo','toast.photoSaved':'Photo mise à jour','toast.photoRemoved':'Photo supprimée','toast.photoFail':'Impossible de lire cette image',
     'coach.dueToday':'aujourd’hui','coach.duePast':'déjà passé','coach.block45':'bloc de concentration de 45 minutes','coach.block25':'bloc de concentration de 25 minutes','coach.habitDone':'fait aujourd’hui ✓','coach.habitNot':'pas encore pointée aujourd’hui','coach.goalDone':' (terminé ✓)',
     'coach.focusStart':'Commencez par « {t} » — échéance {d}. Accordez-lui un {m} et cochez-la pour gagner +10 XP.','coach.focusMore':' Il vous reste {n} éléments en attente après cela.','coach.habitsDue':'Aucune tâche à échéance, mais vos habitudes attendent un pointage : {list}. Chaque pointage vaut +15 XP.','coach.noDue':'Rien n’est dû pour le moment. Un bon prochain pas : « {t} ». Réglez-le avant que cela devienne urgent.','coach.plateClear':'Votre liste est vide — bien mérité. Profitez de l’espace pour fixer un nouvel objectif ou relever un défi et garder l’élan.',
     'coach.noHabits':'Vous n’avez pas encore d’habitudes. Commencez par une petite routine — même « lire 10 pages » — puis développez.','coach.habitsHeader':'Voici où en sont vos habitudes :','coach.habitLine':'• {t} — série de {n} jours, {s}',
@@ -1582,6 +1592,7 @@
     'empty.lbOffT':'Рейтинги выключены','empty.lbOffD':'Включите их в настройках, чтобы увидеть своё место в мире или по стране.',
     'empty.noCountryT':'Страна не выбрана','empty.noCountryD':'Выберите страну в настройках, чтобы участвовать в страновом рейтинге.',
         'toast.levelReached':'Достигнут уровень {n} — продолжайте','toast.challengeComplete':'Испытание пройдено: {t}','toast.taskAdded':'Задача добавлена','toast.taskAddedRem':'Задача добавлена с напоминанием','toast.habitCreated':'Привычка создана — отмечайтесь ежедневно','toast.goalSet':'Цель задана','toast.sessionLogged':'Записана сессия на {n} мин','toast.entrySaved':'Запись сохранена','toast.taskDone':'Задача выполнена: {t} (+10 XP)','toast.taskReopened':'Задача снова открыта: {t}','toast.taskDeleted':'Задача удалена','toast.habitDeleted':'Привычка удалена','toast.checkin':'Отмечено: {t} — {n}','toast.goalDeleted':'Цель удалена','toast.goalReached':'Цель достигнута: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'Испытание начато: {t}','toast.challengeRemoved':'Испытание убрано','toast.entryDeleted':'Запись удалена','toast.profileSaved':'Профиль сохранён','toast.dataReset':'Все данные сброшены','toast.sampleLoaded':'Демо-данные загружены — исследуйте свободно','toast.sampleOnly':'Демо-данные загружаются только в пустое приложение','toast.notifEnabled':'Уведомления включены','toast.notifBlocked':'Уведомления заблокированы — проверьте настройки браузера','toast.reminder':'Напоминание: {t}','toast.sessionComplete':'Сессия на {n} мин завершена','toast.lbOn':'Рейтинги включены','toast.lbOff':'Рейтинги выключены','toast.cloudLoaded':'Облачные данные загружены','toast.cloudNeedEmail':'Сначала введите свой e-mail','toast.cloudLinkSent':'Проверьте почту — там ссылка для входа','toast.cloudFail':'Не удалось войти',
+    'profile.removePhoto':'Удалить фото','toast.photoSaved':'Фото обновлено','toast.photoRemoved':'Фото удалено','toast.photoFail':'Не удалось прочитать изображение',
     'coach.dueToday':'сегодня','coach.duePast':'срок уже прошёл','coach.block45':'блок фокуса на 45 минут','coach.block25':'блок фокуса на 25 минут','coach.habitDone':'сделано сегодня ✓','coach.habitNot':'сегодня ещё не отмечено','coach.goalDone':' (завершена ✓)',
     'coach.focusStart':'Начните с «{t}» — срок {d}. Выделите {m} и отметьте выполнение ради +10 XP.','coach.focusMore':' После этого вас ждёт ещё {n}.','coach.habitsDue':'Задач к сроку нет, но привычки ждут отметки: {list}. Каждая отметка — +15 XP.','coach.noDue':'Прямо сейчас ничего не горит. Хороший следующий шаг: «{t}». Разберитесь, пока не стало срочным.','coach.plateClear':'Ваш список пуст — заслуженно. Используйте свободное время, чтобы поставить новую цель или присоединиться к испытанию и удержать темп.',
     'coach.noHabits':'Вы ещё не добавили привычек. Начните с одной маленькой — хотя бы «читать 10 страниц» — и наращивайте.','coach.habitsHeader':'Вот как идут ваши привычки:','coach.habitLine':'• {t} — серия {n} дн., {s}',
@@ -1605,7 +1616,7 @@
 
   function defaultState(){
     return {
-      profile: { name:'', country:'', bio:'', goalsText:'', style:'' },
+      profile: { name:'', country:'', bio:'', goalsText:'', style:'', avatar:'' },
       xp: 0,
       tasks: [],
       habits: [],
@@ -2648,14 +2659,74 @@
     var hasName = !!name.trim();
     $('#profileNameLine').textContent = hasName ? name : tr('profile.addName');
     var inits = hasName ? initials(name) : '';
+    var photo = state.profile.avatar && state.profile.avatar.indexOf('data:image/') === 0 ? state.profile.avatar : '';
+    var removeBtn = $('#avatarRemove');
+    if(removeBtn) removeBtn.style.display = photo ? '' : 'none';
     ['#profileAvatar', '#avatarBtn'].forEach(function(sel){
       var el = $(sel);
       if(!el) return;
-      if(inits){
+      if(photo){
+        el.innerHTML = '<img alt="" src="' + photo + '">';
+      } else if(inits){
         el.innerHTML = '<span class="avatar-initials">' + esc(inits) + '</span>';
       } else {
         el.innerHTML = DEFAULT_AVATAR_SVG;
       }
+    });
+  }
+
+  var avatarInput = document.createElement('input');
+  avatarInput.type = 'file';
+  avatarInput.accept = 'image/*';
+  avatarInput.style.display = 'none';
+  document.body.appendChild(avatarInput);
+
+  function pickAvatar(){
+    avatarInput.value = '';
+    avatarInput.click();
+  }
+
+  avatarInput.addEventListener('change', function(){
+    var file = avatarInput.files && avatarInput.files[0];
+    if(!file) return;
+    if(!/^image\//.test(file.type)){ showToast(tr('toast.photoFail')); return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var size = 256;
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          var side = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+          state.profile.avatar = canvas.toDataURL('image/jpeg', 0.85);
+          save();
+          renderProfileIdentity();
+          showToast(tr('toast.photoSaved'), 'success');
+        }catch(e){
+          showToast(tr('toast.photoFail'));
+        }
+      };
+      img.onerror = function(){ showToast(tr('toast.photoFail')); };
+      img.src = reader.result;
+    };
+    reader.onerror = function(){ showToast(tr('toast.photoFail')); };
+    reader.readAsDataURL(file);
+  });
+
+  var profileAvatarEl = $('#profileAvatar');
+  if(profileAvatarEl) profileAvatarEl.addEventListener('click', function(){ pickAvatar(); });
+
+  var avatarRemoveEl = $('#avatarRemove');
+  if(avatarRemoveEl){
+    avatarRemoveEl.addEventListener('click', function(){
+      state.profile.avatar = '';
+      save();
+      renderProfileIdentity();
+      showToast(tr('toast.photoRemoved'), 'success');
     });
   }
 
