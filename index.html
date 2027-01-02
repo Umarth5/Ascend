@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" id="metaThemeColor" content="#0D0F12">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" rel="stylesheet">
 <script>
   try{
     var __t = JSON.parse(localStorage.getItem('ascend-state-v2') || '{}');
@@ -31,7 +34,7 @@
     --shadow-modal:0 24px 60px -12px rgba(0,0,0,0.55); --shadow-menu:0 12px 28px -8px rgba(0,0,0,0.5);
     --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px;
     --fs-xs:12px; --fs-sm:13px; --fs-base:14.5px; --fs-md:16px; --fs-lg:20px; --fs-xl:26px; --fs-2xl:34px;
-    --font-display: ui-serif, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+    --font-display: 'Fraunces', ui-serif, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
     --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
     --transition:160ms cubic-bezier(0.4,0,0.2,1); --ease:cubic-bezier(0.4,0,0.2,1);
   }
@@ -440,14 +443,38 @@
   .planner-task.done{ text-decoration:line-through; color:var(--text-tertiary); }
   .planner-empty{ font-size:var(--fs-xs); color:var(--text-tertiary); }
 
-  .timer-shell{ display:flex; flex-direction:column; align-items:center; gap:var(--space-4); padding:var(--space-6) 0 var(--space-5); }
+  .page[data-page="focus"]{ position:relative; overflow:hidden; border-radius:var(--radius-lg); }
+  .page[data-page="focus"] > *{ position:relative; z-index:1; }
+  .focus-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .focus-bg::before, .focus-bg::after{ content:''; position:absolute; border-radius:50%; filter:blur(80px); opacity:0.30; }
+  .focus-bg::before{ width:420px; height:420px; left:-80px; top:-120px; background:radial-gradient(circle, #7c6cf0, transparent 70%); animation:focusFloatA 18s ease-in-out infinite alternate; }
+  .focus-bg::after{ width:360px; height:360px; right:-60px; bottom:-100px; background:radial-gradient(circle, #4fc3a1, transparent 70%); animation:focusFloatB 22s ease-in-out infinite alternate; }
+  @keyframes focusFloatA{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(60px,40px) scale(1.15); } }
+  @keyframes focusFloatB{ from{ transform:translate(0,0) scale(1.1); } to{ transform:translate(-50px,-30px) scale(0.95); } }
+  @media (prefers-reduced-motion: reduce){ .focus-bg::before, .focus-bg::after{ animation:none; } }
+  .timer-shell{ display:flex; flex-direction:column; align-items:center; gap:var(--space-5); padding:var(--space-6) 0 var(--space-5); }
+  .timer-ring-wrap{ position:relative; width:240px; height:240px; display:flex; align-items:center; justify-content:center; }
+  .timer-ring{ position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+  .timer-ring circle{ fill:none; stroke-width:6; }
+  .timer-ring-track{ stroke:var(--border); }
+  .timer-ring-fill{ stroke:var(--accent); stroke-linecap:round; transition:stroke-dashoffset 0.9s linear; }
   .timer-display{
-    font-family:var(--font-display); font-size:64px; font-weight:500; letter-spacing:0.02em;
+    position:absolute; font-family:var(--font-display); font-size:54px; font-weight:350; letter-spacing:0.03em;
     color:var(--text-primary); font-variant-numeric:tabular-nums; line-height:1;
   }
   .timer-display.running{ color:var(--accent); }
   .timer-controls{ display:flex; gap:var(--space-3); }
   .timer-presets{ display:flex; gap:var(--space-2); }
+  .ambient-block{ display:flex; flex-direction:column; align-items:center; gap:var(--space-2); margin-top:var(--space-1); }
+  .ambient-label{ font-size:var(--fs-sm); color:var(--text-tertiary); letter-spacing:0.06em; text-transform:uppercase; }
+  .ambient-row{ display:flex; flex-wrap:wrap; gap:var(--space-2); justify-content:center; }
+  .ambient-btn{
+    display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px;
+    border:1px solid var(--border); background:var(--bg-elevated); color:var(--text-secondary);
+    cursor:pointer; font-size:var(--fs-sm); transition:border-color 0.2s, color 0.2s;
+  }
+  .ambient-btn:hover{ border-color:var(--border-strong); color:var(--text-primary); }
+  .ambient-btn.on{ border-color:var(--accent); color:var(--accent); }
 
   .bar-chart{ display:flex; align-items:flex-end; gap:var(--space-3); height:140px; padding:var(--space-4); background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-md); }
   .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
@@ -797,8 +824,15 @@
       <!-- Focus -->
       <section class="page" data-page="focus">
         <div class="page-head"><p class="page-head-sub" data-i18n="sub.focus">Deep work sessions. Finished sessions earn XP and feed your progress.</p></div>
+        <div class="focus-bg" aria-hidden="true"></div>
         <div class="timer-shell">
-          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="timer-ring-track" cx="120" cy="120" r="112"></circle>
+              <circle class="timer-ring-fill" id="timerRingFill" cx="120" cy="120" r="112"></circle>
+            </svg>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+          </div>
           <div class="timer-presets" id="timerPresets">
             <button class="tab active" data-mins="25">25 min</button>
             <button class="tab" data-mins="45">45 min</button>
@@ -807,6 +841,15 @@
           <div class="timer-controls">
             <button class="btn btn-primary" id="timerStart" data-i18n="btn.start">Start</button>
             <button class="btn btn-secondary" id="timerReset" data-i18n="btn.reset">Reset</button>
+          </div>
+          <div class="ambient-block">
+            <p class="ambient-label" data-i18n="focus.ambience">Ambience</p>
+            <div class="ambient-row" id="ambientRow">
+              <button type="button" class="ambient-btn" data-snd="rain" data-i18n="focus.sndRain">Rain</button>
+              <button type="button" class="ambient-btn" data-snd="waves" data-i18n="focus.sndWaves">Waves</button>
+              <button type="button" class="ambient-btn" data-snd="wind" data-i18n="focus.sndWind">Wind</button>
+              <button type="button" class="ambient-btn" data-snd="noise" data-i18n="focus.sndNoise">White noise</button>
+            </div>
           </div>
         </div>
         <div class="section-block">
@@ -1206,6 +1249,7 @@
     'empty.noCountryT':'No country set','empty.noCountryD':'Pick your country in Settings to join the country leaderboard.',
     'profile.signInTitle':'or sign in with email','profile.cloudHintOut':'Enter your email and we send a one-tap login link. Your data then syncs across devices.','profile.cloudHintIn':'Signed in — your data syncs automatically across your devices.','btn.sendLoginLink':'Send login link','btn.signOut':'Sign out',
     'profile.removePhoto':'Remove photo','toast.photoSaved':'Photo updated','toast.photoRemoved':'Photo removed','toast.photoFail':'Could not read that image',
+    'focus.ambience':'Ambience','focus.sndRain':'Rain','focus.sndWaves':'Waves','focus.sndWind':'Wind','focus.sndNoise':'White noise',
     'coach.dueToday':'today','coach.duePast':'already passed','coach.block45':'45-minute focus block','coach.block25':'25-minute focus block','coach.habitDone':'done today \u2713','coach.habitNot':'not checked in yet','coach.goalDone':' (complete \u2713)',
     'coach.focusStart':'Start with "{t}" \u2014 it\'s due {d}. Give it a {m} and check it off for +10 XP.','coach.focusMore':' You have {n} more items waiting after that.','coach.habitsDue':'No tasks are due, but you still have habits to check in: {list}. Each check-in is +15 XP.','coach.noDue':'Nothing is due right now. A good next step: "{t}". Knock it out before something becomes urgent.','coach.plateClear':'Your plate is clear \u2014 well earned. Use the free space to set a new goal or join a challenge and keep the momentum.',
     'coach.noHabits':'You haven\'t added any habits yet. Start with one small routine \u2014 even "read 10 pages" \u2014 and build from there.','coach.habitsHeader':'Here\'s where your habits stand:','coach.habitLine':'\u2022 {t} \u2014 {n}-day streak, {s}',
@@ -1262,6 +1306,7 @@
     'empty.noCountryT':'দেশ নির্বাচিত নয়','empty.noCountryD':'দেশভিত্তিক লিডারবোর্ডে যোগ দিতে সেটিংসে দেশ বেছে নিন।',
     'profile.signInTitle':'বা ইমেইল দিয়ে সাইন ইন করুন','profile.cloudHintOut':'ইমেইল দিন, আমরা এক-ট্যাপ লগইন লিংক পাঠাব। এরপর আপনার ডেটা সব ডিভাইসে সিঙ্ক হবে।','profile.cloudHintIn':'সাইন ইন করা আছে — আপনার ডেটা স্বয়ংক্রিয়ভাবে সব ডিভাইসে সিঙ্ক হয়।','btn.sendLoginLink':'লগইন লিংক পাঠান','btn.signOut':'সাইন আউট',
     'profile.removePhoto':'ছবি সরান','toast.photoSaved':'ছবি আপডেট হয়েছে','toast.photoRemoved':'ছবি সরানো হয়েছে','toast.photoFail':'ছবিটি পড়া যায়নি',
+    'focus.ambience':'ফোকাস পরিবেশ','focus.sndRain':'বৃষ্টি','focus.sndWaves':'ঢেউ','focus.sndWind':'বাতাস','focus.sndNoise':'সাদা শব্দ',
     'coach.dueToday':'আজ','coach.duePast':'সময় পেরিয়ে গেছে','coach.block45':'৪৫ মিনিটের ফোকাস ব্লক','coach.block25':'২৫ মিনিটের ফোকাস ব্লক','coach.habitDone':'আজ সম্পন্ন ✓','coach.habitNot':'আজ এখনো চেক-ইন হয়নি','coach.goalDone':' (সম্পূর্ণ ✓)',
     'coach.focusStart':'"{t}" দিয়ে শুরু করুন — এর সময় {d}। একটি {m} দিন এবং টিক দিয়ে +10 XP নিন।','coach.focusMore':' এর পরে আরও {n}টি কাজ অপেক্ষমাণ আছে।','coach.habitsDue':'এখন কোনো কাজের সময় নেই, তবে এখনো হ্যাবিটে চেক-ইন করতে হবে: {list}। প্রতিটি চেক-ইনে +15 XP।','coach.noDue':'এখন কিছুই বাকি নেই। ভালো পরবর্তী ধাপ: "{t}"। জরুরি হয়ে যাওয়ার আগেই সেটা সেরে ফেলুন।','coach.plateClear':'আপনার তালিকা একদম ফাঁকা — দুর্দান্ত! এই সময়ে নতুন একটি লক্ষ্য ঠিক করুন বা চ্যালেঞ্জে যোগ দিন, ধারা ধরে রাখুন।',
     'coach.noHabits':'এখনো কোনো হ্যাবিট যোগ করেননি। ছোট একটি অভ্যাস দিয়ে শুরু করুন — যেমন "১০ পাতা পড়া" — তারপর বাড়ান।','coach.habitsHeader':'আপনার হ্যাবিটগুলোর বর্তমান অবস্থা:','coach.habitLine':'• {t} — {n} দিনের ধারা, {s}',
@@ -1318,6 +1363,7 @@
     'empty.noCountryT':'देश चयनित नहीं','empty.noCountryD':'देश लीडरबोर्ड में शामिल होने के लिए सेटिंग्स में देश चुनें।',
     'profile.signInTitle':'या ईमेल से साइन इन करें','profile.cloudHintOut':'ईमेल दें, हम एक-टैप लॉगिन लिंक भेजेंगे। उसके बाद आपका डेटा सभी डिवाइस पर सिंक होगा।','profile.cloudHintIn':'साइन इन है — आपका डेटा अपने आप सभी डिवाइस पर सिंक होता है।','btn.sendLoginLink':'लॉगिन लिंक भेजें','btn.signOut':'साइन आउट',
     'profile.removePhoto':'फ़ोटो हटाएँ','toast.photoSaved':'फ़ोटो अपडेट हो गई','toast.photoRemoved':'फ़ोटो हटा दी गई','toast.photoFail':'वह तस्वीर पढ़ी नहीं जा सकी',
+    'focus.ambience':'वातावरण','focus.sndRain':'बारिश','focus.sndWaves':'लहरें','focus.sndWind':'हवा','focus.sndNoise':'सफ़ेद शोर',
     'coach.dueToday':'आज','coach.duePast':'समय निकल चुका है','coach.block45':'45-मिनट का फ़ोकस ब्लॉक','coach.block25':'25-मिनट का फ़ोकस ब्लॉक','coach.habitDone':'आज पूरा ✓','coach.habitNot':'आज अभी चेक-इन नहीं','coach.goalDone':' (पूर्ण ✓)',
     'coach.focusStart':'"{t}" से शुरुआत करें — इसका समय {d}। एक {m} दें और टिक करके +10 XP लें।','coach.focusMore':' उसके बाद और {n} काम इंतज़ार कर रहे हैं।','coach.habitsDue':'अभी कोई काम देय नहीं है, पर आदतों में चेक-इन बाकी है: {list}। हर चेक-इन पर +15 XP।','coach.noDue':'अभी कुछ भी देय नहीं है। अच्छा अगला कदम: "{t}"। कुछ ज़रूरी होने से पहले इसे निपटा दें।','coach.plateClear':'आपकी सूची बिल्कुल खाली है — शाबाश! इस समय में नया लक्ष्य बनाएं या चुनौती से जुड़ें और रफ़्तार बनाए रखें।',
     'coach.noHabits':'आपने अभी कोई आदत नहीं जोड़ी है। एक छोटी दिनचर्या से शुरू करें — जैसे "10 पेज पढ़ना" — और आगे बढ़ें।','coach.habitsHeader':'आपकी आदतों की मौजूदा स्थिति:','coach.habitLine':'• {t} — {n} दिन की लय, {s}',
@@ -1374,6 +1420,7 @@
     'empty.noCountryT':'ملک منتخب نہیں','empty.noCountryD':'ملکی لیڈر بورڈ میں شامل ہونے کے لیے ترتیبات میں ملک چنیں۔',
     'profile.signInTitle':'یا ای میل سے سائن اِن کریں','profile.cloudHintOut':'ای میل دیں، ہم ایک ٹیپ والا لاگ اِن لنک بھیجیں گے۔ اس کے بعد آپ کا ڈیٹا تمام ڈیوائسز پر سنک ہوگا۔','profile.cloudHintIn':'سائن اِن ہے — آپ کا ڈیٹا خود بخود تمام ڈیوائسز پر سنک ہوتا ہے۔','btn.sendLoginLink':'لاگ اِن لنک بھیجیں','btn.signOut':'سائن آؤٹ',
     'profile.removePhoto':'تصویر ہٹائیں','toast.photoSaved':'تصویر اپ ڈیٹ ہو گئی','toast.photoRemoved':'تصویر ہٹا دی گئی','toast.photoFail':'وہ تصویر پڑھی نہیں جا سکی',
+    'focus.ambience':'ماحول','focus.sndRain':'بارش','focus.sndWaves':'لہریں','focus.sndWind':'ہوا','focus.sndNoise':'سفید شور',
     'coach.dueToday':'آج','coach.duePast':'وقت گزر چکا ہے','coach.block45':'45 منٹ کا فوکس بلاک','coach.block25':'25 منٹ کا فوکس بلاک','coach.habitDone':'آج مکمل ✓','coach.habitNot':'آج ابھی چیک اِن نہیں','coach.goalDone':' (مکمل ✓)',
     'coach.focusStart':'"{t}" سے آغاز کریں — اس کا وقت {d} ہے۔ ایک {m} دیں اور ٹِک کر کے +10 XP حاصل کریں۔','coach.focusMore':' اس کے بعد مزید {n} کام انتظار میں ہیں۔','coach.habitsDue':'ابھی کوئی کام due نہیں، لیکن عادات میں چیک اِن باقی ہے: {list}۔ ہر چیک اِن پر +15 XP۔','coach.noDue':'ابھی کچھ بھی due نہیں۔ اچھا اگلا قدم: "{t}"۔ کچھ اہم ہونے سے پہلے اسے مکمل کر لیں۔','coach.plateClear':'آپ کی فہرست بالکل خالی ہے — شاباش! اس وقت میں نیا ہدف بنائیں یا چیلنج میں شامل ہوں اور رفتار برقرار رکھیں۔',
     'coach.noHabits':'آپ نے ابھی کوئی عادت شامل نہیں کی۔ ایک چھوٹی روٹین سے شروع کریں — جیسے "10 صفحے پڑھنا" — اور آگے بڑھیں۔','coach.habitsHeader':'آپ کی عادات کی موجودہ صورت:','coach.habitLine':'• {t} — {n} دن کا سلسلہ، {s}',
@@ -1430,6 +1477,7 @@
     'empty.noCountryT':'لم تُحدد الدولة','empty.noCountryD':'اختر دولتك من الإعدادات للانضمام للوحة صدارة الدول.',
     'profile.signInTitle':'أو سجّل الدخول بالبريد الإلكتروني','profile.cloudHintOut':'أدخل بريدك الإلكتروني وسنرسل لك رابط دخول بنقرة واحدة. ثم تتم مزامنة بياناتك عبر أجهزتك.','profile.cloudHintIn':'تم تسجيل الدخول — تتم مزامنة بياناتك تلقائيًا عبر أجهزتك.','btn.sendLoginLink':'إرسال رابط الدخول','btn.signOut':'تسجيل الخروج',
     'profile.removePhoto':'إزالة الصورة','toast.photoSaved':'تم تحديث الصورة','toast.photoRemoved':'تمت إزالة الصورة','toast.photoFail':'تعذّر قراءة هذه الصورة',
+    'focus.ambience':'أصوات محيطة','focus.sndRain':'مطر','focus.sndWaves':'أمواج','focus.sndWind':'رياح','focus.sndNoise':'ضوضاء بيضاء',
     'coach.dueToday':'اليوم','coach.duePast':'انتهى موعده','coach.block45':'جلسة تركيز 45 دقيقة','coach.block25':'جلسة تركيز 25 دقيقة','coach.habitDone':'منجز اليوم ✓','coach.habitNot':'لم يُسجَّل اليوم','coach.goalDone':' (مكتمل ✓)',
     'coach.focusStart':'ابدأ بـ"{t}" — موعده {d}. اختر له {m} وأكمله لتكسب +10 XP.','coach.focusMore':' لديك {n} مهام أخرى تنتظرك بعده.','coach.habitsDue':'لا مهام مستحقة الآن، لكن لا يزال عليك تسجيل عاداتك: {list}. كل تسجيل يمنحك +15 XP.','coach.noDue':'لا شيء مستحق الآن. خطوة تالية جيدة: "{t}". أنجزها قبل أن تصبح عاجلة.','coach.plateClear':'قائمتك فارغة تمامًا — أُحييك! استخدم الوقت المتاح لوضع هدف جديد أو الانضمام لتحدٍّ وواصل الزخم.',
     'coach.noHabits':'لم تُضِف أي عادات بعد. ابدأ بروتين صغير — مثل "قراءة 10 صفحات" — ثم توسّع.','coach.habitsHeader':'إليك حالة عاداتك:','coach.habitLine':'• {t} — سلسلة {n} يوم، {s}',
@@ -1487,6 +1535,7 @@
         'toast.levelReached':'Nivel {n} alcanzado — sigue así','toast.challengeComplete':'Desafío completado: {t}','toast.taskAdded':'Tarea añadida','toast.taskAddedRem':'Tarea añadida con recordatorio','toast.habitCreated':'Hábito creado — regístralo a diario','toast.goalSet':'Meta fijada','toast.sessionLogged':'Sesión de {n} min registrada','toast.entrySaved':'Entrada guardada','toast.taskDone':'Tarea hecha: {t} (+10 XP)','toast.taskReopened':'Tarea reabierta: {t}','toast.taskDeleted':'Tarea eliminada','toast.habitDeleted':'Hábito eliminado','toast.checkin':'Registrado: {t} — {n}','toast.goalDeleted':'Meta eliminada','toast.goalReached':'Meta alcanzada: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'Te uniste al desafío: {t}','toast.challengeRemoved':'Desafío eliminado','toast.entryDeleted':'Entrada eliminada','toast.profileSaved':'Perfil guardado','toast.dataReset':'Todos los datos restablecidos','toast.sampleLoaded':'Datos de ejemplo cargados — explóralos con libertad','toast.sampleOnly':'Los datos de ejemplo solo se cargan en una app vacía','toast.notifEnabled':'Notificaciones activadas','toast.notifBlocked':'Notificaciones bloqueadas — revisa los ajustes del navegador','toast.reminder':'Recordatorio: {t}','toast.sessionComplete':'Sesión de {n} min completada','toast.lbOn':'Clasificaciones activadas','toast.lbOff':'Clasificaciones desactivadas','toast.cloudLoaded':'Datos de la nube cargados','toast.cloudNeedEmail':'Escribe primero tu correo','toast.cloudLinkSent':'Revisa tu correo para el enlace de acceso','toast.cloudFail':'Error de inicio de sesión',
     'profile.signInTitle':'o inicia sesión con tu correo','profile.cloudHintOut':'Escribe tu correo y te enviamos un enlace de acceso de un toque. Tus datos se sincronizan entre dispositivos.','profile.cloudHintIn':'Sesión iniciada — tus datos se sincronizan automáticamente entre tus dispositivos.','btn.sendLoginLink':'Enviar enlace de acceso','btn.signOut':'Cerrar sesión',
     'profile.removePhoto':'Quitar foto','toast.photoSaved':'Foto actualizada','toast.photoRemoved':'Foto eliminada','toast.photoFail':'No se pudo leer esa imagen',
+    'focus.ambience':'Ambiente','focus.sndRain':'Lluvia','focus.sndWaves':'Olas','focus.sndWind':'Viento','focus.sndNoise':'Ruido blanco',
     'coach.dueToday':'hoy','coach.duePast':'ya pasó','coach.block45':'bloque de enfoque de 45 minutos','coach.block25':'bloque de enfoque de 25 minutos','coach.habitDone':'hecho hoy ✓','coach.habitNot':'aún sin registrar hoy','coach.goalDone':' (completa ✓)',
     'coach.focusStart':'Empieza con "{t}" — vence {d}. Dale un {m} y márcalo para ganar +10 XP.','coach.focusMore':' Te quedan {n} elementos más en espera.','coach.habitsDue':'No hay tareas vencidas, pero aún tienes hábitos por registrar: {list}. Cada registro da +15 XP.','coach.noDue':'Nada vence ahora mismo. Un buen siguiente paso: "{t}". Acábalo antes de que se vuelva urgente.','coach.plateClear':'Tu lista está despejada — bien merecida. Aprovecha el espacio para fijar una meta nueva o unirte a un desafío y mantener el impulso.',
     'coach.noHabits':'Aún no has añadido hábitos. Empieza con una rutina pequeña — incluso "leer 10 páginas" — y crece desde ahí.','coach.habitsHeader':'Así están tus hábitos:','coach.habitLine':'• {t} — racha de {n} días, {s}',
@@ -1543,6 +1592,7 @@
         'toast.levelReached':'Niveau {n} atteint — continuez','toast.challengeComplete':'Défi relevé : {t}','toast.taskAdded':'Tâche ajoutée','toast.taskAddedRem':'Tâche ajoutée avec un rappel','toast.habitCreated':'Habitude créée — pointez chaque jour','toast.goalSet':'Objectif défini','toast.sessionLogged':'Séance de {n} min consignée','toast.entrySaved':'Entrée enregistrée','toast.taskDone':'Tâche terminée : {t} (+10 XP)','toast.taskReopened':'Tâche rouverte : {t}','toast.taskDeleted':'Tâche supprimée','toast.habitDeleted':'Habitude supprimée','toast.checkin':'Pointage : {t} — {n}','toast.goalDeleted':'Objectif supprimé','toast.goalReached':'Objectif atteint : {t} (+50 XP)','toast.goalProgress':'{t} — {p} %','toast.challengeJoined':'Défi rejoint : {t}','toast.challengeRemoved':'Défi retiré','toast.entryDeleted':'Entrée supprimée','toast.profileSaved':'Profil enregistré','toast.dataReset':'Toutes les données réinitialisées','toast.sampleLoaded':'Données d’exemple chargées — explorez librement','toast.sampleOnly':'Les données d’exemple ne se chargent que dans une app vide','toast.notifEnabled':'Notifications activées','toast.notifBlocked':'Notifications bloquées — vérifiez les réglages du navigateur','toast.reminder':'Rappel : {t}','toast.sessionComplete':'Séance de {n} min terminée','toast.lbOn':'Classements activés','toast.lbOff':'Classements désactivés','toast.cloudLoaded':'Données du cloud chargées','toast.cloudNeedEmail':'Entrez d’abord votre e-mail','toast.cloudLinkSent':'Consultez votre e-mail pour le lien de connexion','toast.cloudFail':'Échec de la connexion',
     'profile.signInTitle':'ou connectez-vous par e-mail','profile.cloudHintOut':'Entrez votre e-mail et nous vous envoyons un lien de connexion en un geste. Vos données se synchronisent ensuite entre vos appareils.','profile.cloudHintIn':'Connecté — vos données se synchronisent automatiquement entre vos appareils.','btn.sendLoginLink':'Envoyer le lien de connexion','btn.signOut':'Se déconnecter',
     'profile.removePhoto':'Supprimer la photo','toast.photoSaved':'Photo mise à jour','toast.photoRemoved':'Photo supprimée','toast.photoFail':'Impossible de lire cette image',
+    'focus.ambience':'Ambiance','focus.sndRain':'Pluie','focus.sndWaves':'Vagues','focus.sndWind':'Vent','focus.sndNoise':'Bruit blanc',
     'coach.dueToday':'aujourd’hui','coach.duePast':'déjà passé','coach.block45':'bloc de concentration de 45 minutes','coach.block25':'bloc de concentration de 25 minutes','coach.habitDone':'fait aujourd’hui ✓','coach.habitNot':'pas encore pointée aujourd’hui','coach.goalDone':' (terminé ✓)',
     'coach.focusStart':'Commencez par « {t} » — échéance {d}. Accordez-lui un {m} et cochez-la pour gagner +10 XP.','coach.focusMore':' Il vous reste {n} éléments en attente après cela.','coach.habitsDue':'Aucune tâche à échéance, mais vos habitudes attendent un pointage : {list}. Chaque pointage vaut +15 XP.','coach.noDue':'Rien n’est dû pour le moment. Un bon prochain pas : « {t} ». Réglez-le avant que cela devienne urgent.','coach.plateClear':'Votre liste est vide — bien mérité. Profitez de l’espace pour fixer un nouvel objectif ou relever un défi et garder l’élan.',
     'coach.noHabits':'Vous n’avez pas encore d’habitudes. Commencez par une petite routine — même « lire 10 pages » — puis développez.','coach.habitsHeader':'Voici où en sont vos habitudes :','coach.habitLine':'• {t} — série de {n} jours, {s}',
@@ -1599,6 +1649,7 @@
         'toast.levelReached':'Достигнут уровень {n} — продолжайте','toast.challengeComplete':'Испытание пройдено: {t}','toast.taskAdded':'Задача добавлена','toast.taskAddedRem':'Задача добавлена с напоминанием','toast.habitCreated':'Привычка создана — отмечайтесь ежедневно','toast.goalSet':'Цель задана','toast.sessionLogged':'Записана сессия на {n} мин','toast.entrySaved':'Запись сохранена','toast.taskDone':'Задача выполнена: {t} (+10 XP)','toast.taskReopened':'Задача снова открыта: {t}','toast.taskDeleted':'Задача удалена','toast.habitDeleted':'Привычка удалена','toast.checkin':'Отмечено: {t} — {n}','toast.goalDeleted':'Цель удалена','toast.goalReached':'Цель достигнута: {t} (+50 XP)','toast.goalProgress':'{t} — {p}%','toast.challengeJoined':'Испытание начато: {t}','toast.challengeRemoved':'Испытание убрано','toast.entryDeleted':'Запись удалена','toast.profileSaved':'Профиль сохранён','toast.dataReset':'Все данные сброшены','toast.sampleLoaded':'Демо-данные загружены — исследуйте свободно','toast.sampleOnly':'Демо-данные загружаются только в пустое приложение','toast.notifEnabled':'Уведомления включены','toast.notifBlocked':'Уведомления заблокированы — проверьте настройки браузера','toast.reminder':'Напоминание: {t}','toast.sessionComplete':'Сессия на {n} мин завершена','toast.lbOn':'Рейтинги включены','toast.lbOff':'Рейтинги выключены','toast.cloudLoaded':'Облачные данные загружены','toast.cloudNeedEmail':'Сначала введите свой e-mail','toast.cloudLinkSent':'Проверьте почту — там ссылка для входа','toast.cloudFail':'Не удалось войти',
     'profile.signInTitle':'или войдите по e-mail','profile.cloudHintOut':'Введите e-mail, и мы пришлём ссылку для входа в один клик. После этого данные синхронизируются между устройствами.','profile.cloudHintIn':'Вы вошли — данные автоматически синхронизируются между вашими устройствами.','btn.sendLoginLink':'Отправить ссылку для входа','btn.signOut':'Выйти',
     'profile.removePhoto':'Удалить фото','toast.photoSaved':'Фото обновлено','toast.photoRemoved':'Фото удалено','toast.photoFail':'Не удалось прочитать изображение',
+    'focus.ambience':'Фоновые звуки','focus.sndRain':'Дождь','focus.sndWaves':'Волны','focus.sndWind':'Ветер','focus.sndNoise':'Белый шум',
     'coach.dueToday':'сегодня','coach.duePast':'срок уже прошёл','coach.block45':'блок фокуса на 45 минут','coach.block25':'блок фокуса на 25 минут','coach.habitDone':'сделано сегодня ✓','coach.habitNot':'сегодня ещё не отмечено','coach.goalDone':' (завершена ✓)',
     'coach.focusStart':'Начните с «{t}» — срок {d}. Выделите {m} и отметьте выполнение ради +10 XP.','coach.focusMore':' После этого вас ждёт ещё {n}.','coach.habitsDue':'Задач к сроку нет, но привычки ждут отметки: {list}. Каждая отметка — +15 XP.','coach.noDue':'Прямо сейчас ничего не горит. Хороший следующий шаг: «{t}». Разберитесь, пока не стало срочным.','coach.plateClear':'Ваш список пуст — заслуженно. Используйте свободное время, чтобы поставить новую цель или присоединиться к испытанию и удержать темп.',
     'coach.noHabits':'Вы ещё не добавили привычек. Начните с одной маленькой — хотя бы «читать 10 страниц» — и наращивайте.','coach.habitsHeader':'Вот как идут ваши привычки:','coach.habitLine':'• {t} — серия {n} дн., {s}',
@@ -2356,10 +2407,21 @@
     return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
   }
 
+  var timerRingFill = $('#timerRingFill');
+  var RING_LEN = 2 * Math.PI * 112;
+  if(timerRingFill){
+    timerRingFill.style.strokeDasharray = String(RING_LEN);
+    timerRingFill.style.strokeDashoffset = String(RING_LEN);
+  }
+
   function updateTimerUi(){
     timerDisplay.textContent = fmtTime(focus.remaining);
     timerDisplay.classList.toggle('running', focus.running);
     timerStart.textContent = focus.running ? 'Pause' : 'Start';
+    if(timerRingFill){
+      var frac = focus.duration ? (focus.duration - focus.remaining) / focus.duration : 0;
+      timerRingFill.style.strokeDashoffset = String(RING_LEN * Math.min(Math.max(frac, 0), 1));
+    }
   }
 
   function stopTimer(){ if(focus.intId){ clearInterval(focus.intId); focus.intId = null; } }
@@ -2406,6 +2468,83 @@
     focus.remaining = focus.duration;
     $$('#timerPresets .tab').forEach(function(t){ t.classList.toggle('active', t === b); });
     updateTimerUi();
+  });
+
+  /* ---------- Ambient sounds (synthesized live, no audio files) ---------- */
+  var ambientCtx = null;
+  var ambientNodes = {};
+
+  function ambientNoiseBuffer(ctx, brown){
+    var len = ctx.sampleRate * 2;
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    var last = 0;
+    for(var i = 0; i < len; i++){
+      var w = Math.random() * 2 - 1;
+      if(brown){ last = (last + 0.02 * w) / 1.02; data[i] = last * 3.5; }
+      else data[i] = w;
+    }
+    return buf;
+  }
+
+  function startAmbient(name){
+    try{
+      if(!ambientCtx) ambientCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(ambientCtx.state === 'suspended') ambientCtx.resume();
+      var ctx = ambientCtx;
+      var src = ctx.createBufferSource();
+      src.buffer = ambientNoiseBuffer(ctx, name === 'waves' || name === 'wind');
+      src.loop = true;
+      var filter = ctx.createBiquadFilter();
+      var gain = ctx.createGain();
+      gain.gain.value = 0;
+      ambientNodes[name] = { src: src };
+      if(name === 'rain'){
+        filter.type = 'highpass'; filter.frequency.value = 900;
+        gain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 1.2);
+      } else if(name === 'waves'){
+        filter.type = 'lowpass'; filter.frequency.value = 500;
+        var lfo = ctx.createOscillator(); lfo.frequency.value = 0.08;
+        var lfoGain = ctx.createGain(); lfoGain.gain.value = 0.05;
+        lfo.connect(lfoGain); lfoGain.connect(gain.gain);
+        lfo.start();
+        gain.gain.value = 0.07;
+        ambientNodes[name].lfo = lfo;
+      } else if(name === 'wind'){
+        filter.type = 'bandpass'; filter.frequency.value = 400; filter.Q.value = 0.6;
+        var wob = ctx.createOscillator(); wob.frequency.value = 0.05;
+        var wobGain = ctx.createGain(); wobGain.gain.value = 300;
+        wob.connect(wobGain); wobGain.connect(filter.frequency);
+        wob.start();
+        gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 1.5);
+        ambientNodes[name].lfo = wob;
+      } else {
+        filter.type = 'lowpass'; filter.frequency.value = 1200;
+        gain.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 1);
+      }
+      src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      src.start();
+    }catch(e){}
+  }
+
+  function stopAmbient(name){
+    var nodes = ambientNodes[name];
+    if(!nodes) return;
+    try{ nodes.src.stop(); }catch(e){}
+    if(nodes.lfo){ try{ nodes.lfo.stop(); }catch(e){} }
+    delete ambientNodes[name];
+    if(!Object.keys(ambientNodes).length && ambientCtx){
+      try{ ambientCtx.close(); }catch(e){}
+      ambientCtx = null;
+    }
+  }
+
+  $('#ambientRow').addEventListener('click', function(e){
+    var btn = e.target.closest('.ambient-btn');
+    if(!btn) return;
+    var name = btn.getAttribute('data-snd');
+    if(btn.classList.toggle('on')) startAmbient(name);
+    else stopAmbient(name);
   });
 
   function renderFocus(){
